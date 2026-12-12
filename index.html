@@ -255,6 +255,37 @@
       border: 3px solid #000000 !important;
     }
 
+    /* Koncepcje architektoniczne — schematy, nie dokumentacja projektowa. */
+    #wizualizacje, #deweloperzy { scroll-margin-top: 9rem; }
+    .concept-switch { display: flex; flex-wrap: wrap; gap: .75rem; margin: 2rem 0; }
+    .concept-switch button { min-height: 3.25rem; padding: .7rem 1.15rem; border: 2px solid #2C4A3E; border-radius: .75rem; font-weight: 700; color: #2C4A3E; background: #FAF8F5; }
+    .concept-switch button[aria-pressed="true"] { background: #2C4A3E; color: #fff; }
+    .concept-switch button:focus-visible { outline: 3px solid #1F2421; outline-offset: 3px; }
+    .concept-panel[hidden] { display: none; }
+    .concept-art { overflow: hidden; background: #E5E9DF; border-radius: 1.25rem; border: 2px solid #2C4A3E; }
+    .concept-art svg { width: 100%; height: auto; display: block; }
+    .concept-art .grass { fill: #DCE6D6; }
+    .concept-art .pathway { fill: none; stroke: #FAF8F5; stroke-width: 24; stroke-linecap: round; stroke-linejoin: round; }
+    .concept-art .home { fill: #FAF8F5; stroke: #2C4A3E; stroke-width: 3; }
+    .concept-art .roof { fill: #C58F56; stroke: #2C4A3E; stroke-width: 3; }
+    .concept-art .commons { fill: #2C4A3E; }
+    .concept-art text { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15px; font-weight: 700; fill: #1F2421; }
+    .concept-art .light-text { fill: #fff; }
+    .floor-plan { border: 2px solid #2C4A3E; border-radius: 1rem; background: #fff; overflow: hidden; }
+    .floor-plan svg { width: 100%; height: auto; display: block; }
+    .floor-plan .wall { fill: none; stroke: #2C4A3E; stroke-width: 8; stroke-linejoin: round; }
+    .floor-plan .partition { fill: none; stroke: #2C4A3E; stroke-width: 3; }
+    .floor-plan .door { fill: none; stroke: #C58F56; stroke-width: 2; stroke-dasharray: 4 3; }
+    .floor-plan .garden { fill: #DCE6D6; }
+    .floor-plan text { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15px; font-weight: 700; fill: #1F2421; }
+    .concept-caption { max-width: 70ch; line-height: 1.65; }
+    html.high-contrast .concept-art, html.high-contrast .floor-plan { border-color: #000 !important; }
+    html.high-contrast .concept-art .home, html.high-contrast .floor-plan .garden { fill: #fff; }
+    html.high-contrast .concept-art .commons { fill: #000; }
+    html.high-contrast .concept-art .grass { fill: #ddd; }
+    html.high-contrast .concept-switch button[aria-pressed="true"] { background: #000; color: #fff; }
+    @media (max-width: 640px) { .concept-switch button { flex: 1 1 100%; } }
+
     /* ----------------------------------------------------------------
        Preferuje zmniejszony ruch
        ---------------------------------------------------------------- */
@@ -283,7 +314,7 @@
     <!-- Pasek dostępności -->
     <div class="bg-beige border-b border-sage/20">
       <div class="max-w-7xl mx-auto px-4 md:px-8">
-        <div class="flex flex-col md:flex-row md:items-center gap-4 py-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 py-2">
           <div class="flex items-center gap-3 text-sm md:text-base font-medium text-sage">
             <span class="flex items-center gap-1">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -342,7 +373,7 @@
     <!-- Główna nawigacja -->
     <div class="bg-base/95 backdrop-blur supports-[backdrop-filter]:bg-base/70 sticky top-0 z-40">
       <div class="max-w-7xl mx-auto px-4 md:px-8">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 py-5 md:py-6">
+        <div class="flex items-center justify-between gap-4 py-4 md:py-5">
           <!-- Logo -->
           <a href="#" class="flex items-center gap-3 group">
             <div class="w-10 h-10 rounded-2xl bg-sage flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
@@ -357,19 +388,21 @@
           <div class="flex-grow md:flex-grow-0"></div>
 
           <!-- Linki nawigacyjne (ukryte na smallest mobile, menu hamburger opcjonalnie) -->
-          <nav class="hidden md:flex items-center gap-8 text-base font-medium text-sage/90" aria-label="Główna nawigacja">
-            <a href="#filozofia" class="focus-ring px-3 py-2 rounded-xl hover:text-gold hover:bg-beige/40 transition-colors">Filozofia</a>
+          <nav class="hidden xl:flex items-center gap-1 text-sm font-medium text-sage/90" aria-label="Główna nawigacja">
+            <a href="#wizualizacje" class="focus-ring px-2 py-2 rounded-xl hover:text-gold hover:bg-beige/40 transition-colors">Wizualizacje</a>
+            <a href="#filozofia" class="focus-ring px-2 py-2 rounded-xl hover:text-gold hover:bg-beige/40 transition-colors">Filozofia</a>
             <a href="#udogodnienia" class="focus-ring px-3 py-2 rounded-xl hover:text-gold hover:bg-beige/40 transition-colors">Udogodnienia</a>
             <a href="#konfigurator" class="focus-ring px-3 py-2 rounded-xl hover:text-gold hover:bg-beige/40 transition-colors">Konfigurator</a>
             <a href="#rodzina" class="focus-ring px-3 py-2 rounded-xl hover:text-gold hover:bg-beige/40 transition-colors">Dla rodziny</a>
-            <a href="#inwestor" class="focus-ring px-3 py-2 rounded-xl hover:text-gold hover:bg-beige/40 transition-colors text-gold">Dla Inwestorów</a>
-            <a href="#kontakt" class="focus-ring btn-primary ml-4 md:ml-0 whitespace-nowrap">Umów wizytę</a>
+            <a href="#inwestor" class="focus-ring px-2 py-2 rounded-xl hover:text-gold hover:bg-beige/40 transition-colors">Inwestorzy</a>
+            <a href="#deweloperzy" class="focus-ring px-2 py-2 rounded-xl hover:text-gold hover:bg-beige/40 transition-colors font-bold">Deweloperzy</a>
+            <a href="#kontakt" class="focus-ring btn-primary ml-2 whitespace-nowrap">Kontakt</a>
           </nav>
 
           <!-- Mobilny przycisk menu (minimalny, dostępny) -->
           <button
             id="btn-mobile-menu"
-            class="md:hidden focus-ring p-3 rounded-lg text-ink hover:bg-beige transition-colors"
+            class="xl:hidden focus-ring p-3 rounded-lg text-ink hover:bg-beige transition-colors"
             aria-label="Otwórz menu nawigacyjne"
             aria-expanded="false"
             aria-controls="mobile-menu"
@@ -385,13 +418,15 @@
     </div>
 
     <!-- Mobilne menu (proste, rozwijane) -->
-    <div id="mobile-menu" class="hidden md:hidden bg-base border-t border-beige max-w-md mx-auto px-4 pb-8">
+    <div id="mobile-menu" class="hidden xl:hidden bg-base border-t border-beige max-w-md mx-auto px-4 pb-8">
       <nav class="space-y-3" aria-label="Menu mobilne">
+        <a href="#wizualizacje" class="block focus-ring px-4 py-3 rounded-xl text-base font-medium text-sage hover:bg-beige transition-colors">Wizualizacje</a>
         <a href="#filozofia" class="block focus-ring px-4 py-3 rounded-xl text-base font-medium text-sage hover:bg-beige transition-colors">Filozofia</a>
         <a href="#udogodnienia" class="block focus-ring px-4 py-3 rounded-xl text-base font-medium text-sage hover:bg-beige transition-colors">Udogodnienia</a>
         <a href="#konfigurator" class="block focus-ring px-4 py-3 rounded-xl text-base font-medium text-sage hover:bg-beige transition-colors">Konfigurator</a>
         <a href="#rodzina" class="block focus-ring px-4 py-3 rounded-xl text-base font-medium text-sage hover:bg-beige transition-colors">Dla rodziny</a>
         <a href="#inwestor" class="block focus-ring px-4 py-3 rounded-xl text-base font-medium text-gold hover:bg-beige transition-colors">Dla Inwestorów</a>
+        <a href="#deweloperzy" class="block focus-ring px-4 py-3 rounded-xl text-base font-bold text-sage hover:bg-beige transition-colors">Dla deweloperów</a>
         <a href="#kontakt" class="block focus-ring btn-primary w-full text-center mt-4">Umów wizytę</a>
       </nav>
     </div>
@@ -418,7 +453,7 @@
         <div class="text-center md:text-left md:max-w-3xl">
           <div class="inline-flex items-center gap-2 rounded-full bg-gold/15 px-5 py-2 mb-6 text-gold font-semibold text-sm md:text-base">
             <span class="w-2 h-2 rounded-full bg-gold"></span>
-            Otwarte zapisy na sezon 2027
+            Koncepcja osiedla senioralnego
           </div>
 
           <h1 class="section-headline mb-6">
@@ -458,6 +493,81 @@
           <div class="focus-ring p-6 md:p-8 rounded-3xl bg-base border border-beige">
             <span class="text-gold font-serif text-4xl md:text-5xl font-bold">5</span>
             <p class="mt-3 text-lg font-medium text-ink">gwiazdkowy standard usług</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wizualizacje autorskie; bez lokalizacji, wymiarów i statusu projektu budowlanego. -->
+    <section id="wizualizacje" class="py-20 md:py-32 bg-base" aria-labelledby="wizualizacje-title">
+      <div class="max-w-7xl mx-auto px-4 md:px-8">
+        <p class="font-semibold text-sage mb-4">Odkryj możliwe układy</p>
+        <h2 id="wizualizacje-title" class="section-headline mb-6">Miejsce, które rośnie wokół życia</h2>
+        <p class="text-lg max-w-3xl mb-4">Trzy różne pomysły na parterowe osiedle. Przełącz widok, by zobaczyć, jak domy, ogród i przestrzenie wspólne mogą tworzyć jedną całość.</p>
+        <p class="concept-caption text-sage font-semibold mb-8">Wizualizacje i rzuty mają charakter poglądowy. Nie są projektem architektonicznym, ofertą sprzedaży ani gwarancją realizacji. Skala, metraże i układ działki zostaną ustalone z partnerem projektowym.</p>
+
+        <div class="concept-switch" role="group" aria-label="Wariant układu osiedla">
+          <button type="button" class="concept-button" data-concept="ogrod" aria-pressed="true" aria-controls="concept-ogrod">Ogród w centrum</button>
+          <button type="button" class="concept-button" data-concept="promenada" aria-pressed="false" aria-controls="concept-promenada">Zielona promenada</button>
+          <button type="button" class="concept-button" data-concept="dziedzince" aria-pressed="false" aria-controls="concept-dziedzince">Kameralne dziedzińce</button>
+        </div>
+
+        <div id="concept-ogrod" class="concept-panel" aria-labelledby="ogrod-heading">
+          <div class="grid lg:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] gap-8 items-center">
+            <figure class="concept-art">
+              <svg viewBox="0 0 760 470" role="img" aria-labelledby="ogrod-svg-title ogrod-svg-desc" xmlns="http://www.w3.org/2000/svg">
+                <title id="ogrod-svg-title">Koncepcja osiedla: Ogród w centrum</title><desc id="ogrod-svg-desc">Osiem domów tworzy obwód zielonego placu. W centrum znajduje się ogród ze ścieżką, po prawej budynek wspólny, a na dole brama wejściowa.</desc>
+                <rect class="grass" width="760" height="470"/><path class="pathway" d="M380 470V371Q200 355 185 237Q170 95 380 91Q600 90 584 238Q571 350 380 371Z"/>
+                <ellipse cx="380" cy="235" rx="115" ry="92" fill="#A9C6A0"/><path d="M355 173Q298 238 366 308M404 173Q460 246 394 307" fill="none" stroke="#FAF8F5" stroke-width="10"/>
+                <g class="home"><rect x="95" y="69" width="105" height="70" rx="9"/><rect x="235" y="38" width="105" height="70" rx="9"/><rect x="425" y="38" width="105" height="70" rx="9"/><rect x="561" y="69" width="105" height="70" rx="9"/><rect x="70" y="265" width="105" height="70" rx="9"/><rect x="580" y="265" width="105" height="70" rx="9"/><rect x="184" y="360" width="105" height="70" rx="9"/><rect x="468" y="360" width="105" height="70" rx="9"/></g>
+                <g class="roof"><path d="M95 69l52-24 53 24M235 38l52-24 53 24M425 38l52-24 53 24M561 69l52-24 53 24M70 265l52-24 53 24M580 265l52-24 53 24M184 360l52-24 53 24M468 360l52-24 53 24" fill="none"/></g>
+                <rect class="commons" x="582" y="167" width="127" height="63" rx="11"/><text class="light-text" x="598" y="205">Klub / bistro</text>
+                <text x="311" y="238">Ogród centralny</text><text x="321" y="451">Wejście główne</text>
+              </svg>
+              <figcaption class="sr-only">Poglądowy schemat wariantu Ogród w centrum, bez skali.</figcaption>
+            </figure>
+            <div><h3 id="ogrod-heading" class="font-serif text-3xl font-bold mb-4">Ogród w centrum</h3><p class="text-lg mb-5">Codzienna trasa spacerowa prowadzi wokół wspólnego ogrodu. Domy otaczają zielony punkt spotkań, a bistro i klub są blisko każdego mieszkańca.</p><p class="font-semibold text-sage">Dla mieszkańców, którzy chcą widzieć życie sąsiedzkie tuż za oknem.</p></div>
+          </div>
+        </div>
+        <div id="concept-promenada" class="concept-panel" aria-labelledby="promenada-heading" hidden>
+          <div class="grid lg:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] gap-8 items-center">
+            <figure class="concept-art">
+              <svg viewBox="0 0 760 470" role="img" aria-labelledby="prom-svg-title prom-svg-desc" xmlns="http://www.w3.org/2000/svg">
+                <title id="prom-svg-title">Koncepcja osiedla: Zielona promenada</title><desc id="prom-svg-desc">Osiem domów po obu stronach szerokiej zielonej osi spacerowej; klub i bistro u końca alei. Ścieżki bez schodów łączą każdą strefę.</desc>
+                <rect class="grass" width="760" height="470"/><rect x="310" y="18" width="140" height="435" rx="58" fill="#A9C6A0"/><path class="pathway" d="M380 470V89M150 140H610M150 255H610M150 370H610"/>
+                <g class="home"><rect x="91" y="84" width="117" height="76" rx="10"/><rect x="91" y="202" width="117" height="76" rx="10"/><rect x="91" y="320" width="117" height="76" rx="10"/><rect x="551" y="84" width="117" height="76" rx="10"/><rect x="551" y="202" width="117" height="76" rx="10"/><rect x="551" y="320" width="117" height="76" rx="10"/></g>
+                <path d="M91 84l58-25 59 25M91 202l58-25 59 25M91 320l58-25 59 25M551 84l58-25 59 25M551 202l58-25 59 25M551 320l58-25 59 25" fill="none" stroke="#C58F56" stroke-width="5"/>
+                <rect class="commons" x="315" y="16" width="130" height="72" rx="12"/><text class="light-text" x="337" y="46">Klub</text><text class="light-text" x="337" y="67">i bistro</text><text x="320" y="245">Promenada</text><text x="320" y="444">Wejście</text>
+              </svg>
+              <figcaption class="sr-only">Poglądowy schemat wariantu Zielona promenada, bez skali.</figcaption>
+            </figure>
+            <div><h3 id="promenada-heading" class="font-serif text-3xl font-bold mb-4">Zielona promenada</h3><p class="text-lg mb-5">Jedna czytelna aleja łączy domy z klubem, bistro i ogrodem. Prosta orientacja w terenie ułatwia codzienne samodzielne spacery.</p><p class="font-semibold text-sage">Dla mieszkańców ceniących wyraźne trasy i aktywność na świeżym powietrzu.</p></div>
+          </div>
+        </div>
+        <div id="concept-dziedzince" class="concept-panel" aria-labelledby="dziedzince-heading" hidden>
+          <div class="grid lg:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] gap-8 items-center">
+            <figure class="concept-art">
+              <svg viewBox="0 0 760 470" role="img" aria-labelledby="dz-svg-title dz-svg-desc" xmlns="http://www.w3.org/2000/svg">
+                <title id="dz-svg-title">Koncepcja osiedla: Kameralne dziedzińce</title><desc id="dz-svg-desc">Dwie mniejsze grupy domów z własnymi dziedzińcami są połączone szeroką ścieżką. Pomiędzy nimi znajduje się klub osiedlowy.</desc>
+                <rect class="grass" width="760" height="470"/><path class="pathway" d="M380 460V243M156 243H605M175 108V360M586 108V360"/>
+                <ellipse cx="185" cy="236" rx="68" ry="73" fill="#A9C6A0"/><ellipse cx="579" cy="236" rx="68" ry="73" fill="#A9C6A0"/>
+                <g class="home"><rect x="42" y="42" width="105" height="70" rx="9"/><rect x="216" y="42" width="105" height="70" rx="9"/><rect x="42" y="361" width="105" height="70" rx="9"/><rect x="216" y="361" width="105" height="70" rx="9"/><rect x="442" y="42" width="105" height="70" rx="9"/><rect x="618" y="42" width="105" height="70" rx="9"/><rect x="442" y="361" width="105" height="70" rx="9"/><rect x="618" y="361" width="105" height="70" rx="9"/></g>
+                <rect class="commons" x="315" y="194" width="131" height="85" rx="13"/><text class="light-text" x="335" y="229">Klub</text><text class="light-text" x="335" y="254">osiedlowy</text>
+                <text x="123" y="241">Ogród</text><text x="520" y="241">Ogród</text><text x="320" y="448">Wejście</text>
+              </svg>
+              <figcaption class="sr-only">Poglądowy schemat wariantu Kameralne dziedzińce, bez skali.</figcaption>
+            </figure>
+            <div><h3 id="dziedzince-heading" class="font-serif text-3xl font-bold mb-4">Kameralne dziedzińce</h3><p class="text-lg mb-5">Mniejsze sąsiedztwa mają własne zaciszne ogrody. Wspólny klub w środku daje wybór: chwila dla siebie lub spotkanie z innymi.</p><p class="font-semibold text-sage">Dla mieszkańców, którzy stawiają na spokój i bliskie relacje.</p></div>
+          </div>
+        </div>
+
+        <div class="mt-20 border-t border-sage/30 pt-12">
+          <h3 class="font-serif text-3xl md:text-4xl font-bold mb-4">Jeden poziom. Różne sposoby mieszkania.</h3>
+          <p class="concept-caption mb-9">Poglądowe schematy wnętrz pokazują możliwe strefy funkcjonalne, nie rzeczywiste metraże ani wymiary techniczne. Układ drzwi i wyposażenia wymaga opracowania przez architekta.</p>
+          <div class="grid md:grid-cols-3 gap-8">
+            <article><div class="floor-plan"><svg viewBox="0 0 440 320" role="img" aria-labelledby="fp1-title fp1-desc" xmlns="http://www.w3.org/2000/svg"><title id="fp1-title">Rzut poglądowy: dom Komfort</title><desc id="fp1-desc">Salon z aneksem kuchennym, sypialnia, łazienka oraz taras i ogródek na jednym poziomie.</desc><rect class="garden" x="10" y="10" width="420" height="64"/><text x="155" y="49">Taras i ogród</text><path class="wall" d="M42 85H398V292H42Z"/><path class="partition" d="M42 182H398M249 85V292"/><path class="door" d="M200 85v42m49 111v39M122 182v34"/><text x="92" y="145">Salon + aneks</text><text x="287" y="145">Sypialnia</text><text x="84" y="247">Wejście</text><text x="283" y="247">Łazienka</text></svg></div><h4 class="font-serif text-2xl font-bold mt-5">Dom Komfort</h4><p>Otwarte serce domu połączone z tarasem i prywatną zielenią.</p></article>
+            <article><div class="floor-plan"><svg viewBox="0 0 440 320" role="img" aria-labelledby="fp2-title fp2-desc" xmlns="http://www.w3.org/2000/svg"><title id="fp2-title">Rzut poglądowy: dom z pracownią</title><desc id="fp2-desc">Salon z kuchnią, sypialnia, pracownia na hobby, łazienka oraz ogródek.</desc><rect class="garden" x="10" y="10" width="420" height="64"/><text x="155" y="49">Taras i ogród</text><path class="wall" d="M42 85H398V292H42Z"/><path class="partition" d="M42 184H398M245 85V292M330 184V292"/><path class="door" d="M190 85v42M245 203v34M330 203v34"/><text x="94" y="145">Salon + kuchnia</text><text x="281" y="145">Sypialnia</text><text x="82" y="249">Wejście / hol</text><text x="258" y="250" style="font-size:12px">Hobby</text><text x="339" y="250" style="font-size:12px">Łaz.</text></svg></div><h4 class="font-serif text-2xl font-bold mt-5">Dom z pracownią</h4><p>Dodatkowa przestrzeń na czytanie, malowanie lub pracę twórczą.</p></article>
+            <article><div class="floor-plan"><svg viewBox="0 0 440 320" role="img" aria-labelledby="fp3-title fp3-desc" xmlns="http://www.w3.org/2000/svg"><title id="fp3-title">Rzut poglądowy: dom dla dwojga</title><desc id="fp3-desc">Większy salon z kuchnią, dwie sypialnie, łazienka i taras wychodzący na ogród.</desc><rect class="garden" x="10" y="10" width="420" height="64"/><text x="155" y="49">Taras i ogród</text><path class="wall" d="M42 85H398V292H42Z"/><path class="partition" d="M42 195H398M265 85V292M265 238H398"/><path class="door" d="M205 85v42M265 208v27"/><text x="86" y="155">Salon + kuchnia</text><text x="303" y="145">Sypialnia I</text><text x="89" y="251">Sypialnia II</text><text x="295" y="225" style="font-size:12px">Łazienka</text><text x="299" y="270" style="font-size:12px">Wejście</text></svg></div><h4 class="font-serif text-2xl font-bold mt-5">Dom dla dwojga</h4><p>Dwie osobne sypialnie i przestrzeń do wspólnych posiłków.</p></article>
           </div>
         </div>
       </div>
@@ -1044,36 +1154,57 @@
         <div class="text-center mb-16 md:mb-24">
           <span class="section-label inline-block mb-4" style="color: var(--color-gold)">Strefa Inwestora</span>
           <h2 class="font-serif text-4xl md:text-5xl font-bold text-base mb-6">Inwestuj w Silver Economy</h2>
-          <p class="text-lg text-sage/70 max-w-2xl mx-auto leading-relaxed">
-            Starzejące się społeczeństwo w Polsce i rosnące zapotrzebowanie na nowoczesne mieszkalnictwo senioralne.
-            Model hybrydowy łączący CAPEX ze stały przychodem cyklicznym (MRR).
+          <p class="text-lg text-white max-w-2xl mx-auto leading-relaxed">
+            Rozważamy model łączący budowę domów z usługami dla mieszkańców. To koncepcja do oceny finansowej i prawnej, nie oferta inwestycyjna ani prognoza zwrotu.
           </p>
         </div>
 
-        <!-- 3 metryki -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16 md:mb-24">
-          <div class="focus-ring p-8 rounded-3xl bg-gold/10 border border-gold/20 text-center">
-            <span class="text-gold font-serif text-5xl font-bold block">32 mld zł</span>
-            <p class="text-sage/60 text-sm mt-3 font-medium">Rynek opieki długoterminowej w Polsce (potencjał 2030)</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+          <div class="p-8 rounded-3xl bg-white text-ink border border-white">
+            <h3 class="font-serif text-2xl font-bold mb-3">Etapowanie</h3>
+            <p>Możliwość analizy inwestycji w etapach zamiast zakładania pełnej skali od pierwszego dnia.</p>
           </div>
-          <div class="focus-ring p-8 rounded-3xl bg-gold/10 border border-gold/20 text-center">
-            <span class="text-gold font-serif text-5xl font-bold block">CAPEX + MRR</span>
-            <p class="text-sage/60 text-sm mt-3 font-medium">Model hybrydowy: wkład inwestycyjny + stały czynsz i abonament</p>
+          <div class="p-8 rounded-3xl bg-white text-ink border border-white">
+            <h3 class="font-serif text-2xl font-bold mb-3">Mieszkanie + usługi</h3>
+            <p>Dwa obszary działalności do niezależnego zweryfikowania: domy i codzienne wsparcie mieszkańców.</p>
           </div>
-          <div class="focus-ring p-8 rounded-3xl bg-gold/10 border border-gold/20 text-center">
-            <span class="text-gold font-serif text-5xl font-bold block">8–10%</span>
-            <p class="text-sage/60 text-sm mt-3 font-medium">Szacunkowa stopa zwrotu z najmu senioralnego (lokacje premium)</p>
+          <div class="p-8 rounded-3xl bg-white text-ink border border-white">
+            <h3 class="font-serif text-2xl font-bold mb-3">Lokalny partner</h3>
+            <p>Szukamy doświadczenia w działkach, pozwoleniach i realizacji parterowej zabudowy.</p>
           </div>
         </div>
+        <p class="text-center text-white mb-10">Bez zweryfikowanego kosztorysu i lokalizacji nie podajemy stopy zwrotu ani wielkości rynku jako faktów.</p>
 
         <!-- CTA + modal trigger -->
         <div class="text-center">
-          <button
-            id="btn-investor-modal"
-            class="focus-ring btn-primary w-full md:w-auto lg:px-10 py-5 text-lg"
-          >
-            Pobierz Biznesplan / Memorandum Inwestycyjne
-          </button>
+          <a href="#deweloperzy" class="focus-ring btn-primary w-full md:w-auto lg:px-10 py-5 text-lg">Poznaj model współpracy</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Partnerstwo deweloperskie: koncepcja, nie oferta inwestycyjna. -->
+    <section id="deweloperzy" class="py-20 md:py-32 bg-base" aria-labelledby="deweloperzy-title">
+      <div class="max-w-7xl mx-auto px-4 md:px-8">
+        <div class="grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] gap-12 lg:gap-20 items-start">
+          <div>
+            <p class="font-semibold text-sage mb-4">Partnerstwo projektowe</p>
+            <h2 id="deweloperzy-title" class="section-headline mb-7">Zbudujmy nowy model mieszkania na dalsze lata życia.</h2>
+            <p class="text-xl leading-relaxed mb-6">Szukamy partnerów deweloperskich do wspólnego opracowania i finansowania parterowej społeczności mieszkaniowej dla osób starszych. Łączymy domy bez barier, przyjazną przestrzeń wspólną i usługi wspierające codzienność.</p>
+            <p class="text-lg leading-relaxed mb-8">Pokazane wizualizacje to punkt wyjścia do rozmowy, a nie gotowy projekt lub obietnica wyniku finansowego. Zakres inwestycji, lokalizacja, podział ryzyka i sposób finansowania wymagają osobnych analiz oraz uzgodnień.</p>
+            <a href="#kontakt" class="focus-ring inline-flex items-center justify-center min-h-14 px-7 py-4 rounded-xl bg-sage text-white font-bold hover:bg-ink transition-colors" data-contact-topic="deweloper">Porozmawiajmy o współpracy</a>
+          </div>
+          <div class="border-l-4 border-sage pl-6 md:pl-10 space-y-8">
+            <h3 class="font-serif text-3xl font-bold">Co możemy opracować wspólnie?</h3>
+            <div class="border-b border-sage/30 pb-6"><h4 class="font-bold text-xl mb-2">Działka i etapowanie</h4><p>Dobór lokalizacji, wielkości osiedla i kolejności realizacji – tak, by inwestycję można było oceniać etapami.</p></div>
+            <div class="border-b border-sage/30 pb-6"><h4 class="font-bold text-xl mb-2">Projekt i dostępność</h4><p>Parterowe domy, czytelne trasy piesze, przestrzeń wspólna i prywatne ogrody zaprojektowane z myślą o różnych potrzebach.</p></div>
+            <div class="border-b border-sage/30 pb-6"><h4 class="font-bold text-xl mb-2">Model finansowania</h4><p>Wkład, finansowanie etapów, możliwe źródła przychodów i koszty operacyjne – do policzenia na podstawie realnej lokalizacji.</p></div>
+            <div><h4 class="font-bold text-xl mb-2">Zasady współpracy</h4><p>Role, harmonogram, kryteria decyzji i odpowiedzialność stron ustalone przed podjęciem zobowiązań.</p></div>
+          </div>
+        </div>
+        <div class="mt-14 p-6 md:p-8 bg-beige rounded-2xl border border-sage/30">
+          <p class="font-bold mb-2">Czego potrzebujemy na początek?</p>
+          <p>Informacji o lokalizacji lub doświadczeniu w budownictwie mieszkaniowym oraz krótkiej rozmowy o możliwej skali współpracy. Nie publikujemy tu niezweryfikowanych prognoz zysku ani „gotowego memorandum”.</p>
+          <a href="#wizualizacje" class="focus-ring inline-block mt-4 font-bold text-sage underline underline-offset-4">Zobacz koncepcje osiedla i domów</a>
         </div>
       </div>
     </section>
@@ -1172,9 +1303,9 @@
             <div class="focus-ring card h-full">
               <div class="p-8 md:p-12">
                 <div class="text-center mb-10 md:mb-12">
-                  <span class="section-label block mb-4">Napisz do nas</span>
+                  <span class="section-label block mb-4">Kontakt — wersja demonstracyjna</span>
                   <h2 class="font-serif text-3xl md:text-4xl font-bold text-ink mb-4">Umów wizytę lub skontaktuj się z nami</h2>
-                  <p class="text-sage/80 max-w-lg mx-auto">Wybierz temat, który najlepiej opisuje twoją sytuację – odpowiemy w ciągu jednego dnia roboczego.</p>
+                  <p class="text-sage/80 max-w-lg mx-auto">To formularz demonstracyjny: pozwala wybrać temat i sprawdzić dane, ale bez podłączonej skrzynki nie wysyła wiadomości. Nie wpisuj danych osobowych.</p>
                 </div>
 
                 <form id="contact-form" novalidate class="space-y-6" aria-label="Formularz kontaktowy">
@@ -1231,6 +1362,7 @@
                       <option value="dla-siebie">Dla siebie – chcę zamieszkać w osiedlu</option>
                       <option value="dla-rodzica">Dla rodzica – szukam miejsca dla bliskiej osoby</option>
                       <option value="inwestor">Jestem inwestorem – interesuje mnie Silver Economy</option>
+                      <option value="deweloper">Jestem deweloperem – chcę omówić współpracę</option>
                     </select>
                     <p class="temat-error text-red-600 text-sm mt-2 hidden">Proszę wybrać temat.</p>
                   </div>
@@ -1250,15 +1382,15 @@
                     type="submit"
                     class="btn-primary w-full py-5 text-lg"
                   >
-                    Wyślij wiadomość
+                    Sprawdź formularz (demo)
                   </button>
                 </form>
 
                 <!-- Komunikat potwierdzenia -->
                 <div id="contact-success" class="hidden mt-8 p-8 rounded-3xl bg-gold/10 border border-gold/20 text-center">
                   <div class="w-14 h-14 rounded-full bg-gold text-ink flex items-center justify-center mx-auto mb-4 text-2xl font-bold">✓</div>
-                  <h3 class="font-serif text-2xl font-bold text-ink mb-2">Dziękujemy!</h3>
-                  <p class="text-sage/80 max-w-md mx-auto">Twoja wiadomość została wysłana. Skontaktujemy się z Państwem w ciągu jednego dnia roboczego.</p>
+                  <h3 class="font-serif text-2xl font-bold text-ink mb-2">Dane poprawne</h3>
+                  <p class="text-sage/80 max-w-md mx-auto">To tylko demonstracja formularza. Nic nie zostało wysłane. Aby przyjmować zgłoszenia, trzeba podłączyć usługę obsługującą wiadomości.</p>
                   <button
                     type="button"
                     id="btn-reset-form"
@@ -1274,10 +1406,10 @@
           <!-- Informacje kontaktowe po prawej -->
           <div class="lg:col-span-5 space-y-8">
             <div class="focus-ring card h-full p-8 md:p-10">
-              <h3 class="font-serif text-2xl font-bold text-ink mb-4">Złota Szałwia – Biuro Sprzedaży</h3>
+              <h3 class="font-serif text-2xl font-bold text-ink mb-4">Kontakt po uruchomieniu projektu</h3>
               <p class="text-sage/80 mb-6 leading-relaxed">
-                Odwiedź nas osobiście na parterze presentsji lub umów wizytę przez formularz. Nasi konsultanci
-                oprowadzą Państwa po osiedlu i odpowiedzą na wszystkie pytania.
+                Projekt jest koncepcją. Poniższe dane kontaktowe są przykładowe i nie służą do przyjmowania zgłoszeń.
+                Przed publiczną kampanią należy podać rzeczywistą lokalizację oraz działający kanał kontaktu.
               </p>
               <ul class="space-y-5">
                 <li class="flex items-start gap-4">
@@ -1290,7 +1422,7 @@
                   </div>
                   <div>
                     <p class="font-medium text-ink">Osiedle „Złota Szałwia”</p>
-                    <p class="text-sage/80 text-sm">ul. Słoneczna 12, 05-074 Halinów, woj. mazowieckie</p>
+                    <p class="text-sage/80 text-sm">Lokalizacja do ustalenia z partnerem deweloperskim</p>
                   </div>
                 </li>
                 <li class="flex items-start gap-4">
@@ -1299,7 +1431,7 @@
                   </div>
                   <div>
                     <p class="font-medium text-ink">Biuro Sprzedaży</p>
-                    <p class="text-sage/80 text-sm">+48 22 123 45 67<br />pn.–pt. 8:00–18:00, sob. 9:00–14:00</p>
+                    <p class="text-sage/80 text-sm">Numer zostanie podany po uruchomieniu projektu</p>
                   </div>
                 </li>
                 <li class="flex items-start gap-4">
@@ -1308,7 +1440,7 @@
                   </div>
                   <div>
                     <p class="font-medium text-ink">E-mail</p>
-                    <p class="text-sage/80 text-sm">biuro@zlota-szalwia.pl<br />inwestorzy@zlota-szalwia.pl</p>
+                    <p class="text-sage/80 text-sm">Adres e-mail zostanie podany po uruchomieniu projektu</p>
                   </div>
                 </li>
               </ul>
@@ -1339,11 +1471,12 @@
             </div>
           </div>
 
-          <nav class="flex gap-6 md:gap-8 text-sm font-medium text-sage/80" aria-label="Stopka nawigacja">
+          <nav class="flex flex-wrap justify-center gap-4 md:gap-8 text-sm font-medium text-sage/80" aria-label="Stopka nawigacja">
             <a href="#" class="focus-ring hover:text-gold transition-colors">Polityka prywatności</a>
             <a href="#" class="focus-ring hover:text-gold transition-colors">Regulamin</a>
-            <a href="#" class="focus-ring hover:text-gold transition-colors">Dla Inwestorów</a>
-            <a href="#" class="focus-ring hover:text-gold transition-colors">Kontakt</a>
+            <a href="#inwestor" class="focus-ring hover:text-gold transition-colors">Dla inwestorów</a>
+            <a href="#deweloperzy" class="focus-ring hover:text-gold transition-colors">Dla deweloperów</a>
+            <a href="#kontakt" class="focus-ring hover:text-gold transition-colors">Kontakt</a>
           </nav>
 
           <p class="text-xs text-sage/60">© 2026 Złota Szałwia Sp. z o.o. Wszelkie prawa zastrzeżone.</p>
@@ -1352,81 +1485,6 @@
     </section>
 
   </main>
-
-  <!-- ====================================================================
-         MODAL INWESTORA
-         ==================================================================== -->
-  <div
-    id="modal-investor"
-    class="fixed inset-0 z-[60] hidden"
-    aria-hidden="true"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="modal-investor-title"
-  >
-    <div class="fixed inset-0 bg-ink/80 backdrop-blur-sm" aria-hidden="true"></div>
-    <div class="fixed inset-0 flex items-center justify-center p-4 md:p-8 overflow-y-auto">
-      <div class="max-w-md w-full rounded-[2rem] bg-base shadow-2xl border border-beige relative focus-ring" style="outline: none;">
-        <button
-          id="btn-close-investor"
-          class="absolute top-4 right-4 w-10 h-10 rounded-full bg-beige flex items-center justify-center text-ink focus-ring hover:bg-gold transition-colors"
-          aria-label="Zamknij modal"
-        >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-        </button>
-
-        <div class="p-8 md:p-10">
-          <div class="text-center mb-8">
-            <div class="w-12 h-12 rounded-full bg-gold/15 flex items-center justify-center mx-auto mb-4 text-gold font-serif text-2xl font-bold">📊</div>
-            <h2 id="modal-investor-title" class="font-serif text-2xl md:text-3xl font-bold text-ink mb-3">Pobierz dokumenty inwestycyjne</h2>
-            <p class="text-sage/80">Wypełnij formularz, a my prześlemy Ci Biznesplan oraz Memorandum Inwestycyjne osiedla „Złota Szałwia”.</p>
-          </div>
-
-          <form id="investor-form" class="space-y-5" novalidate aria-label="Formularz pobrania dokumentów inwestorskich">
-            <div class="form-field">
-              <label for="inv-imie" class="block text-base font-medium text-ink mb-2">Imię i nazwisko <span class="text-gold" aria-hidden="true">*</span></label>
-              <input
-                type="text"
-                id="inv-imie"
-                name="inv-imie"
-                required
-                placeholder="Jan Kowalski"
-                class="focus-ring w-full rounded-2xl border border-beige bg-base px-5 py-4 text-base text-ink transition-colors focus:border-gold focus:ring-2 focus:ring-gold/20"
-              />
-            </div>
-            <div class="form-field">
-              <label for="inv-email" class="block text-base font-medium text-ink mb-2">E-mail <span class="text-gold" aria-hidden="true">*</span></label>
-              <input
-                type="email"
-                id="inv-email"
-                name="inv-email"
-                required
-                placeholder="jan@example.pl"
-                class="focus-ring w-full rounded-2xl border border-beige bg-base px-5 py-4 text-base text-ink transition-colors focus:border-gold focus:ring-2 focus:ring-gold/20"
-              />
-            </div>
-            <div class="form-field">
-              <label for="inv-firma" class="block text-base font-medium text-ink mb-2">Firma / organizacja (opcjonalnie)</label>
-              <input
-                type="text"
-                id="inv-firma"
-                name="inv-firma"
-                placeholder="Nazwa funduszu / spółki"
-                class="focus-ring w-full rounded-2xl border border-beige bg-base px-5 py-4 text-base text-ink transition-colors focus:border-gold focus:ring-2 focus:ring-gold/20"
-              />
-            </div>
-            <button type="submit" class="btn-primary w-full py-5 text-lg">Pobierz dokumenty</button>
-          </form>
-
-          <div id="investor-success" class="hidden mt-6 p-6 rounded-3xl bg-gold/10 border border-gold/20 text-center">
-            <div class="w-10 h-10 rounded-full bg-gold text-ink flex items-center justify-center mx-auto mb-3 text-xl font-bold">✓</div>
-            <h3 class="font-serif text-xl font-bold text-ink mb-2">Dokumenty wysłane</h3>
-            <p class="text-sage/80 text-sm">Biznesplan i Memorandum Inwestycyjne zostały przesłane na podany adres e-mail.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
 
   <script>
     /* ----------------------------------------------------------------
@@ -1535,6 +1593,23 @@
       btn.addEventListener('click', () => {
         const name = btn.id.replace('tab-', '');
         showTab(name);
+      });
+    });
+
+    /* Przełącznik koncepcyjnych wizualizacji — bez ukrywania fokusu. */
+    const conceptButtons = document.querySelectorAll('.concept-button');
+    conceptButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        conceptButtons.forEach((item) => {
+          const active = item === button;
+          item.setAttribute('aria-pressed', String(active));
+          document.getElementById(item.getAttribute('aria-controls')).hidden = !active;
+        });
+      });
+    });
+    document.querySelectorAll('[data-contact-topic="deweloper"]').forEach((link) => {
+      link.addEventListener('click', () => {
+        document.getElementById('temat').value = 'deweloper';
       });
     });
 
@@ -1760,14 +1835,7 @@
       contactSuccess.classList.remove('hidden');
       contactSuccess.focus();
 
-      // Analytics placeholder (tylko lokalny komentarz – brak wysyłki danych na zewnątrz)
-      console.log('[Złota Szałwia] Formularz kontaktowy wysłany lokalnie:', {
-        imie,
-        email,
-        telefon: document.getElementById('telefon').value.trim(),
-        temat,
-        wiadomosc: document.getElementById('wiadomosc').value.trim(),
-      });
+      // Brak wysyłki i brak zapisywania danych formularza.
     });
 
     btnResetForm.addEventListener('click', () => {
@@ -1779,60 +1847,6 @@
         el.setAttribute('aria-invalid', 'false');
       });
       document.querySelectorAll('[class$="-error"]').forEach((el) => el.classList.add('hidden'));
-    });
-
-    /* ----------------------------------------------------------------
-       Modal inwestora – otwarcie / zamknięcie
-       ---------------------------------------------------------------- */
-    const modalInvestor = document.getElementById('modal-investor');
-    const btnInvestorModal = document.getElementById('btn-investor-modal');
-    const btnCloseInvestor = document.getElementById('btn-close-investor');
-    const investorForm = document.getElementById('investor-form');
-    const investorSuccess = document.getElementById('investor-success');
-
-    function openInvestorModal() {
-      modalInvestor.classList.remove('hidden');
-      modalInvestor.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
-      btnCloseInvestor.focus();
-    }
-
-    function closeInvestorModal() {
-      modalInvestor.classList.add('hidden');
-      modalInvestor.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
-    }
-
-    btnInvestorModal.addEventListener('click', openInvestorModal);
-    btnCloseInvestor.addEventListener('click', closeInvestorModal);
-
-    modalInvestor.addEventListener('click', (e) => {
-      if (e.target === modalInvestor || e.target.parentElement === modalInvestor) {
-        closeInvestorModal();
-      }
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && modalInvestor.getAttribute('aria-hidden') === 'false') {
-        closeInvestorModal();
-      }
-    });
-
-    investorForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const imie = document.getElementById('inv-imie').value.trim();
-      const email = document.getElementById('inv-email').value.trim();
-
-      if (!imie || !isValidEmail(email)) return;
-
-      investorForm.classList.add('hidden');
-      investorSuccess.classList.remove('hidden');
-
-      console.log('[Złota Szałwia] Formularz inwestorski wysłany lokalnie:', {
-        imie,
-        email,
-        firma: document.getElementById('inv-firma').value.trim(),
-      });
     });
 
     /* ----------------------------------------------------------------
