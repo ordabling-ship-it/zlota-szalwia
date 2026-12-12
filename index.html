@@ -480,139 +480,41 @@
   <main id="main-content">
 
     <!-- ====================================================================
-         HERO – izometryczna wizualizacja osiedla z lotu ptaka (koncepcja)
+         HERO – zdjęcie z lotu ptaka na osiedle (koncepcja AI)
          ==================================================================== -->
     <section class="relative overflow-hidden" style="padding: 160px 20px;">
-      <div class="absolute inset-0 -z-10" aria-hidden="true">
-        <svg
-          viewBox="0 0 1400 900"
-          preserveAspectRatio="xMidYMid slice"
-          xmlns="http://www.w3.org/2000/svg"
-          class="w-full h-full block"
-          role="img"
-          aria-labelledby="hero-svg-title hero-svg-desc"
-        >
-          <title id="hero-svg-title">Koncepcja osiedla senioralnego – widok z lotu ptaka</title>
-          <desc id="hero-svg-desc">Poglądowa wizualizacja izometryczna osiedla: domy parterowe wokół wspólnego ogrodu i centrum, ścieżki, drzewa, bez schodów i krawężników. Koncepcja, nie projekt architektoniczny.</desc>
-          <defs>
-            <linearGradient id="hero-sky" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#F7F5F0"/>
-              <stop offset="60%" stop-color="#EFECE6"/>
-              <stop offset="100%" stop-color="#E3E0D6"/>
-            </linearGradient>
-            <linearGradient id="hero-grass" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#DCE6D6"/>
-              <stop offset="100%" stop-color="#C6D8C0"/>
-            </linearGradient>
-            <linearGradient id="hero-wall" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#F7F5F0"/>
-              <stop offset="100%" stop-color="#EDE8DC"/>
-            </linearGradient>
-            <linearGradient id="hero-wall-shade" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#EDE8DC"/>
-              <stop offset="100%" stop-color="#D5D0C3"/>
-            </linearGradient>
-            <linearGradient id="hero-roof" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#C5A880"/>
-              <stop offset="100%" stop-color="#A96F42"/>
-            </linearGradient>
-            <linearGradient id="hero-roof-shade" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#A96F42"/>
-              <stop offset="100%" stop-color="#8E5A33"/>
-            </linearGradient>
-            <pattern id="hero-roof-texture" x="0" y="0" width="12" height="4" patternUnits="userSpaceOnUse">
-              <line x1="0" y1="2" x2="12" y2="2" stroke="#7A4E24" stroke-width="1" stroke-opacity="0.35"/>
-            </pattern>
-            <symbol id="hero-tree">
-              <g fill="#2C4A3E">
-                <ellipse cx="0" cy="0" rx="22" ry="16"/>
-                <ellipse cx="-8" cy="-8" rx="18" ry="14"/>
-                <ellipse cx="10" cy="-10" rx="20" ry="15"/>
-                <ellipse cx="0" cy="-22" rx="16" ry="13"/>
-              </g>
-              <rect x="-3" y="4" width="6" height="14" fill="#6B4A2E"/>
-            </symbol>
-            <symbol id="hero-home">
-              <polygon points="0,0 86,0 102,24 16,24" fill="#000" fill-opacity="0.12"/>
-              <polygon points="0,0 43,-26 86,0 43,26" fill="url(#hero-wall-shade)"/>
-              <polygon points="86,0 129,-26 172,0 86,0" fill="url(#hero-wall)"/>
-              <polygon points="43,-52 129,-26 129,0 43,26" fill="url(#hero-roof)"/>
-              <polygon points="43,-52 0,-26 0,0 43,26" fill="url(#hero-roof-shade)"/>
-              <path d="M43,-52 L129,-26 M43,-26 L129,0 M43,0 L129,26" stroke="#8E5A33" stroke-width="2" fill="none" opacity="0.6"/>
-              <rect x="20" y="8" width="10" height="14" rx="1" fill="#E3E0D6" stroke="#2C4A3E" stroke-width="1"/>
-              <rect x="100" y="8" width="10" height="14" rx="1" fill="#E3E0D6" stroke="#2C4A3E" stroke-width="1"/>
-              <rect x="56" y="12" width="14" height="22" rx="1" fill="#8E5A33" stroke="#2C4A3E" stroke-width="1"/>
-              <circle cx="66" cy="24" r="2" fill="#C5A880"/>
-            </symbol>
-            <symbol id="hero-commons">
-              <polygon points="0,0 120,0 150,34 30,34" fill="#000" fill-opacity="0.12"/>
-              <polygon points="0,0 75,-38 150,0 75,38" fill="url(#hero-wall-shade)"/>
-              <polygon points="150,0 225,-38 300,0 150,0" fill="url(#hero-wall)"/>
-              <polygon points="75,-76 225,-38 225,0 75,38" fill="url(#hero-roof)"/>
-              <polygon points="75,-76 0,-38 0,0 75,38" fill="url(#hero-roof-shade)"/>
-              <path d="M75,-76 L225,-38 M75,-38 L225,0 M75,0 L225,38" stroke="#8E5A33" stroke-width="2" fill="none" opacity="0.6"/>
-              <rect x="30" y="10" width="14" height="18" rx="1" fill="#E3E0D6" stroke="#2C4A3E" stroke-width="1"/>
-              <rect x="115" y="10" width="14" height="18" rx="1" fill="#E3E0D6" stroke="#2C4A3E" stroke-width="1"/>
-              <rect x="200" y="10" width="14" height="18" rx="1" fill="#E3E0D6" stroke="#2C4A3E" stroke-width="1"/>
-              <rect x="105" y="14" width="22" height="30" rx="1" fill="#8E5A33" stroke="#2C4A3E" stroke-width="1"/>
-              <circle cx="118" cy="30" r="2" fill="#C5A880"/>
-            </symbol>
-          </defs>
-
-          <rect width="1400" height="900" fill="url(#hero-sky)"/>
-
-          <path d="M0,700 L1400,700 Q1400,300 700,300 Q0,300 0,700" fill="url(#hero-grass)"/>
-          <path d="M0,500 L1400,500 Q1400,200 700,200 Q0,200 0,500" fill="#C6D8C0" opacity="0.5"/>
-
-          <path d="M700,520 L1100,300 L700,80 L300,300 Z" fill="#EDE8DC"/>
-          <path d="M700,520 L300,300 L700,80 L1100,300 Z" fill="#E7E2D8" opacity="0.6"/>
-
-          <use href="#hero-tree" x="200" y="420"/>
-          <use href="#hero-tree" x="260" y="380"/>
-          <use href="#hero-tree" x="1100" y="420"/>
-          <use href="#hero-tree" x="1160" y="380"/>
-          <use href="#hero-tree" x="100" y="620"/>
-          <use href="#hero-tree" x="1300" y="620"/>
-
-          <use href="#hero-home" x="250" y="340"/>
-          <use href="#hero-home" x="430" y="340"/>
-          <use href="#hero-home" x="610" y="340"/>
-          <use href="#hero-home" x="250" y="520"/>
-          <use href="#hero-home" x="610" y="520"/>
-          <use href="#hero-home" x="250" y="700"/>
-          <use href="#hero-home" x="610" y="700"/>
-
-          <use href="#hero-commons" x="430" y="160"/>
-
-          <use href="#hero-tree" x="380" y="560"/>
-          <use href="#hero-tree" x="700" y="640"/>
-          <use href="#hero-tree" x="950" y="500"/>
-          <use href="#hero-tree" x="550" y="780"/>
-          <use href="#hero-tree" x="1150" y="700"/>
-        </svg>
-        <div class="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/40 to-transparent"></div>
+      <div class="absolute inset-0 -z-10 bg-ink" aria-hidden="true">
+        <img
+          src="assets/images/aerial-resort.jpg"
+          alt=""
+          width="2000"
+          height="1125"
+          fetchpriority="high"
+          class="w-full h-full object-cover"
+        />
+        <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(28,28,28,0.88), rgba(28,28,28,0.62) 45%, rgba(28,28,28,0.38))"></div>
       </div>
 
       <div class="max-w-7xl mx-auto px-4 md:px-8 text-base relative">
         <div class="text-center md:text-left md:max-w-3xl">
-          <div class="inline-flex items-center gap-2 rounded-full bg-gold/15 px-4 py-1.5 mb-8 text-gold font-sans font-semibold text-xs tracking-wider uppercase">
+          <div class="inline-flex items-center gap-2 rounded-full bg-gold px-4 py-1.5 mb-8 text-ink font-sans font-semibold text-xs tracking-wider uppercase">
             <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
             Koncepcja osiedla senioralnego
           </div>
 
-          <h1 class="mb-6">
+          <h1 class="mb-6 text-alabaster">
             Twój parterowy dom bez barier.<br />
-            <span class="text-gold">Spokój na hotelowym poziomie.</span>
+            <span style="color: #E8CF9E">Spokój na hotelowym poziomie.</span>
           </h1>
 
-          <p class="ql-subtitle mb-10">
+          <p class="ql-subtitle mb-10" style="color: rgba(247, 245, 240, 0.94)">
             Zamknięte osiedle senioralne w stylu amerykańskiego resortu. Wolne od schodów, krawężników i trosk – aktywne
             życie wśród rówieśników w otoczeniu zieleni, troski 24/7 i pełnej prywatności własnego domku z ogródkiem.
           </p>
 
           <div class="flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
             <a href="#udogodnienia" class="ql-btn ql-btn-primary w-full sm:w-auto">Poznaj osiedle</a>
-            <a href="#konfigurator" class="ql-btn ql-btn-outline w-full sm:w-auto">Sprawdź warianty zamieszkania</a>
+            <a href="#konfigurator" class="ql-btn ql-btn-outline w-full sm:w-auto" style="color: #F7F5F0; border-color: rgba(247, 245, 240, 0.85); background: rgba(28, 28, 28, 0.35)">Sprawdź warianty zamieszkania</a>
           </div>
         </div>
       </div>
@@ -658,6 +560,7 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           <article class="ql-card">
+              <img src="assets/images/accessible-path.jpg" alt="Szeroka, równa ścieżka spacerowa bez krawężników przy parterowych domach" width="2000" height="1125" loading="lazy" class="w-full aspect-video object-cover rounded-sm border border-border mb-6" />
             <div class="w-14 h-14 rounded var(--radius-sm) bg-gold/15 flex items-center justify-center mb-6 text-gold">
               <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M5 3v18m14 0V3m-9 9h6m0 0H7m12 0v-6c0-2.8-2.2-5-5-5H7c-2.8 0-5 2.2-5 5v6c0 2.8 2.2 5 5 5v0c2.8 0 5-2.2 5-5"></path>
@@ -671,6 +574,7 @@
           </article>
 
           <article class="ql-card">
+              <img src="assets/images/interior-living.jpg" alt="Przestronny salon z dużymi oknami i wyjściem na ogród" width="2000" height="1125" loading="lazy" class="w-full aspect-video object-cover rounded-sm border border-border mb-6" />
             <div class="w-14 h-14 rounded var(--radius-sm) bg-gold/15 flex items-center justify-center mb-6 text-gold">
               <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="2" y="3" width="20" height="14" rx="2"></rect>
@@ -686,6 +590,7 @@
           </article>
 
           <article class="ql-card">
+              <img src="assets/images/sos-button.jpg" alt="Dyskretny przycisk SOS w złotej oprawie przy łazience z uchwytami" width="2000" height="1125" loading="lazy" class="w-full aspect-video object-cover rounded-sm border border-border mb-6" />
             <div class="w-14 h-14 rounded var(--radius-sm) bg-gold/15 flex items-center justify-center mb-6 text-gold">
               <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="12" cy="12" r="1"></circle>
@@ -700,6 +605,7 @@
           </article>
 
           <article class="ql-card">
+              <img src="assets/images/aerial-resort.jpg" alt="Widok z lotu ptaka na parterowe domy i ogrody osiedla" width="2000" height="1125" loading="lazy" class="w-full aspect-video object-cover rounded-sm border border-border mb-6" />
             <div class="w-14 h-14 rounded var(--radius-sm) bg-gold/15 flex items-center justify-center mb-6 text-gold">
               <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
@@ -725,19 +631,7 @@
         <div class="lg:grid lg:grid-cols-2 lg:gap-16 items-center">
           <div class="mb-12 lg:mb-0 order-2 lg:order-1">
             <div class="relative">
-              <svg viewBox="0 0 800 600" class="w-full h-auto block" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="lobby-title lobby-desc">
-                <title id="lobby-title">Eleganckie lobby osiedla</title>
-                <desc id="lobby-desc">Poglądowa wizualizacja wnętrza lobby z wygodnymi fotelami i zielenią. Koncepcja, nie zdjęcie.</desc>
-                <rect width="800" height="600" fill="#EFECE6"/>
-                <rect x="100" y="150" width="200" height="120" rx="4" fill="#F7F5F0" stroke="#2C4A3E" stroke-width="2"/>
-                <rect x="350" y="150" width="200" height="120" rx="4" fill="#F7F5F0" stroke="#2C4A3E" stroke-width="2"/>
-                <rect x="600" y="150" width="100" height="120" rx="4" fill="#F7F5F0" stroke="#2C4A3E" stroke-width="2"/>
-                <circle cx="200" cy="320" r="40" fill="#DCE6D6"/>
-                <circle cx="450" cy="320" r="40" fill="#DCE6D6"/>
-                <circle cx="650" cy="320" r="30" fill="#DCE6D6"/>
-                <rect x="100" y="450" width="600" height="80" fill="#2C4A3E" rx="4"/>
-                <text x="400" y="505" font-family="Cormorant Garamond" font-size="24" font-weight="600" fill="#F7F5F0" text-anchor="middle">Klub osiedlowy</text>
-              </svg>
+              <img src="assets/images/lobby-concierge.jpg" alt="Seniorzy rozmawiający i rysujący przy stolikach w jasnym klubie osiedla z dużymi oknami na ogród" width="2000" height="1125" loading="lazy" class="w-full aspect-[4/3] object-cover rounded-sm border border-border block" />
               <div class="absolute -bottom-8 -left-8 w-32 bg-gold p-4 shadow-none border border-border">
                 <p class="font-serif font-bold text-ink">Concierge</p>
                 <p class="text-xs text-text-secondary">Osobiste wsparcie codzienne</p>
@@ -907,10 +801,10 @@
               <article class="ql-card group">
                 <div class="aspect-video rounded var(--radius-sm) overflow-hidden border border-border mb-5 relative">
                   <img
-                    src="https://picsum.photos/seed/zlota-szalwia-bistro/600/400"
-                    alt="Bistro osiedla"
+                    src="assets/images/interior-living.jpg"
+                    alt="Jasne, przestronne wnętrze wspólne z dużymi oknami na ogród"
+                    width="2000" height="1125" loading="lazy"
                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22400%22><rect fill=%22%23EFECE6%22 width=%22100%25%22 height=%22100%25%22/><text x=%2250%25%22 y=%2250%25%22 dy=%220.35em%22 font-size=%2224%22 fill=%22%232C4A3E%22 text-anchor=%22middle%22 font-family=%22serif%22>Bistro</text></svg>'"
                   />
                 </div>
                 <h3 class="font-serif font-bold text-xl text-ink mb-2">Bistro & Catering</h3>
@@ -922,10 +816,10 @@
               <article class="ql-card group">
                 <div class="aspect-video rounded var(--radius-sm) overflow-hidden border border-border mb-5 relative">
                   <img
-                    src="https://picsum.photos/seed/zlota-szalwia-wellness/600/400"
-                    alt="Strefa wellness"
+                    src="assets/images/aerial-resort.jpg"
+                    alt="Basen i domy osiedla widziane z lotu ptaka"
+                    width="2000" height="1125" loading="lazy"
                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22400%22><rect fill=%22%23EFECE6%22 width=%22100%25%22 height=%22100%25%22/><text x=%2250%25%22 y=%2250%25%22 dy=%220.35em%22 font-size=%2224%22 fill=%22%232C4A3E%22 text-anchor=%22middle%22 font-family=%22serif%22>Wellness</text></svg>'"
                   />
                 </div>
                 <h3 class="font-serif font-bold text-xl text-ink mb-2">Strefa Wellness i Tężnia</h3>
@@ -937,10 +831,10 @@
               <article class="ql-card group">
                 <div class="aspect-video rounded var(--radius-sm) overflow-hidden border border-border mb-5 relative">
                   <img
-                    src="https://picsum.photos/seed/zlota-szalwia-garden/600/400"
-                    alt="Ogród z grządkami"
+                    src="assets/images/accessible-path.jpg"
+                    alt="Równa ścieżka spacerowa w zielonym ogrodzie osiedla"
+                    width="2000" height="1125" loading="lazy"
                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22400%22><rect fill=%22%23EFECE6%22 width=%22100%25%22 height=%22100%25%22/><text x=%2250%25%22 y=%2250%25%22 dy=%220.35em%22 font-size=%2224%22 fill=%22%232C4A3E%22 text-anchor=%22middle%22 font-family=%22serif%22>Ogród</text></svg>'"
                   />
                 </div>
                 <h3 class="font-serif font-bold text-xl text-ink mb-2">Ogród i podwyższone grządki</h3>
@@ -952,10 +846,10 @@
               <article class="ql-card group">
                 <div class="aspect-video rounded var(--radius-sm) overflow-hidden border border-border mb-5 relative">
                   <img
-                    src="https://picsum.photos/seed/zlota-szalwia-guest/600/400"
-                    alt="Apartamenty gościnne"
+                    src="assets/images/cottage-couple.jpg"
+                    alt="Parterowy domek z prywatnym ogródkiem"
+                    width="2000" height="1125" loading="lazy"
                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22400%22><rect fill=%22%23EFECE6%22 width=%22100%25%22 height=%22100%25%22/><text x=%2250%25%22 y=%2250%25%22 dy=%220.35em%22 font-size=%2224%22 fill=%22%232C4A3E%22 text-anchor=%22middle%22 font-family=%22serif%22>Gościnne</text></svg>'"
                   />
                 </div>
                 <h3 class="font-serif font-bold text-xl text-ink mb-2">Apartamenty gościnne</h3>
@@ -968,10 +862,10 @@
               <article class="ql-card group">
                 <div class="aspect-video rounded var(--radius-sm) overflow-hidden border border-border mb-5 relative">
                   <img
-                    src="https://picsum.photos/seed/zlota-szalwia-pet/600/400"
-                    alt="Strefa dla zwierząt"
+                    src="assets/images/accessible-path.jpg"
+                    alt="Szerokie, równe ścieżki do codziennych spacerów z psem"
+                    width="2000" height="1125" loading="lazy"
                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22400%22><rect fill=%22%23EFECE6%22 width=%22100%25%22 height=%22100%25%22/><text x=%2250%25%22 y=%2250%25%22 dy=%220.35em%22 font-size=%2224%22 fill=%22%232C4A3E%22 text-anchor=%22middle%22 font-family=%22serif%22>Pet-friendly</text></svg>'"
                   />
                 </div>
                 <h3 class="font-serif font-bold text-xl text-ink mb-2">Strefa Pet-Friendly</h3>
@@ -983,10 +877,10 @@
               <article class="ql-card group">
                 <div class="aspect-video rounded var(--radius-sm) overflow-hidden border border-border mb-5 relative">
                   <img
-                    src="https://picsum.photos/seed/zlota-szalwia-club/600/400"
-                    alt="Klub seniora"
+                    src="assets/images/lobby-concierge.jpg"
+                    alt="Seniorzy spędzający czas wspólnie w klubie osiedla"
+                    width="2000" height="1125" loading="lazy"
                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22400%22><rect fill=%22%23EFECE6%22 width=%22100%25%22 height=%22100%25%22/><text x=%2250%25%22 y=%2250%25%22 dy=%220.35em%22 font-size=%2224%22 fill=%22%232C4A3E%22 text-anchor=%22middle%22 font-family=%22serif%22>Klub</text></svg>'"
                   />
                 </div>
                 <h3 class="font-serif font-bold text-xl text-ink mb-2">Klub seniora i warsztaty</h3>
@@ -1164,6 +1058,18 @@
           </p>
         </div>
 
+        <figure class="mb-12 md:mb-16">
+          <img
+            src="assets/images/cottage-couple.jpg"
+            alt="Starsza kobieta spacerująca z dorosłą córką przed parterowym domkiem z ogródkiem"
+            width="2000" height="1125" loading="lazy"
+            class="w-full aspect-[16/9] object-cover rounded-sm border border-border"
+          />
+          <figcaption class="mt-3 text-sm text-text-secondary">
+            Wizualizacja poglądowa (grafika AI) — parterowy domek z ogródkiem i bezprogowym wejściem. Bliscy odwiedzają mieszkańców bez ograniczeń.
+          </figcaption>
+        </figure>
+
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
           <article class="ql-card">
             <div class="w-16 h-16 rounded var(--radius-sm) bg-card flex items-center justify-center mb-6 text-gold">
@@ -1262,6 +1168,18 @@
           Wizualizacje i rzuty mają charakter poglądowy. Nie są projektem architektonicznym, ofertą sprzedaży ani gwarancją realizacji.
           Skala, metraże i układ działki zostaną ustalone z partnerem projektowym.
         </p>
+
+        <figure class="mb-12 md:mb-16">
+          <img
+            src="assets/images/hero-masterplan.jpg"
+            alt="Masterplan osiedla dla seniorów z lotu ptaka: parterowe domy wokół wspólnego ogrodu, klub z basenem, ścieżki bez barier, parking dla gości oraz oznaczone etapy budowy. Napisy na grafice są po angielsku."
+            width="2000" height="1125" loading="lazy"
+            class="w-full h-auto rounded-sm border border-border"
+          />
+          <figcaption class="mt-3 text-sm text-text-secondary">
+            Masterplan osiedla — wizualizacja poglądowa (grafika AI), nie projekt architektoniczny. Oznaczenia etapów na grafice są po angielsku: etap 1 — wspólna zieleń i klub, etap 2 — domy ogrodowe, etap 3 — przyszłe domy przy sadzie.
+          </figcaption>
+        </figure>
 
         <div class="concept-switch" role="group" aria-label="Wariant układu osiedla">
           <button type="button" class="concept-button" data-concept="ogrod" aria-pressed="true" aria-controls="concept-ogrod">Ogród w centrum</button>
