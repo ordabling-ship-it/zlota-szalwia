@@ -1,0 +1,1903 @@
+<!DOCTYPE html>
+<html lang="pl" class="font-scale-normal scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>
+    Złota Szałwia | Parterowe osiedle resortowe dla seniorów
+  </title>
+  <meta
+    name="description"
+    content="Zamknięte, parterowe osiedle dla seniorów w stylu amerykańskiego resortu. Zero barier, opieka i concierge 24/7, aktywne życie wśród rówieśników. Sprawdź warianty zamieszkania."
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            base: '#FAF8F5',
+            beige: '#EFEAE2',
+            sage: '#2C4A3E',
+            ink: '#1F2421',
+            gold: '#C58F56',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'ui-serif', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'sans-serif'],
+          },
+          borderRadius: {
+            xl: '1rem',
+            '2xl': '1.5rem',
+            '3xl': '2rem',
+          },
+          animation: {
+            'fade-in': 'fade-in 0.6s ease-out forwards',
+            'slide-up': 'slide-up 0.7s ease-out forwards',
+          },
+          keyframes: {
+            'fade-in': {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' },
+            },
+            'slide-up': {
+              '0%': { opacity: '0', transform: 'translateY(24px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+          },
+        },
+      },
+    }
+  </script>
+  <link
+    rel="preconnect"
+    href="https://fonts.googleapis.com"
+  />
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    /* ----------------------------------------------------------------
+       Podstawowe tokeny i reset
+       ---------------------------------------------------------------- */
+    :root {
+      --color-base: #FAF8F5;
+      --color-beige: #EFEAE2;
+      --color-sage: #2C4A3E;
+      --color-ink: #1F2421;
+      --color-gold: #C58F56;
+      --font-scale: 1;
+    }
+
+    html {
+      font-size: 18px; /* bazowy rozmiar tekstu zgodnie z wymaganiem */
+      scroll-behavior: smooth;
+    }
+
+    html.font-scale-large {
+      font-size: 20px;
+    }
+
+    html.font-scale-larger {
+      font-size: 23px;
+    }
+
+    body {
+      margin: 0;
+      color: var(--color-ink);
+      background-color: var(--color-base);
+      font-family: 'Plus Jakarta Sans', ui-sans-serif, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    .font-serif {
+      font-family: 'Playfair Display', ui-serif, serif;
+      line-height: 1.25;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ----------------------------------------------------------------
+       Dostępność – widoczny fokus (WCAG AAA)
+       ---------------------------------------------------------------- */
+    .focus-ring:focus-visible {
+      outline: 3px solid var(--color-gold);
+      outline-offset: 4px;
+      border-radius: 0.5rem;
+      box-shadow: 0 0 0 4px rgba(197, 143, 86, 0.25);
+    }
+
+    html.high-contrast .focus-ring:focus-visible {
+      outline-color: #000000;
+      outline-offset: 3px;
+      box-shadow: none;
+    }
+
+    /* Link „przejdź do treści” – widoczny przy fokusu */
+    .skip-link {
+      position: absolute;
+      top: -10000px;
+      left: 0;
+      z-index: 10000;
+      padding: 1rem 1.5rem;
+      background: var(--color-ink);
+      color: #fff;
+      font-weight: 700;
+      border-radius: 0 0 0.75rem 0;
+      transition: top 0.1s ease-in-out;
+    }
+
+    .skip-link:focus {
+      top: 1rem;
+    }
+
+    /* ----------------------------------------------------------------
+       Komponenty premium
+       ---------------------------------------------------------------- */
+    .glass {
+      background: rgba(250, 248, 245, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .btn-primary {
+      @apply inline-flex items-center justify-center gap-2 rounded-2xl px-8 py-4 text-lg font-semibold text-ink bg-gold transition-all duration-300 focus-ring shadow-sm;
+    }
+
+    .btn-primary:hover {
+      @apply bg-sage text-base;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px -6px rgba(31, 36, 33, 0.18);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-outline {
+      @apply inline-flex items-center justify-center gap-2 rounded-2xl px-8 py-4 text-lg font-semibold text-ink border border-ink bg-transparent transition-all duration-300 focus-ring;
+    }
+
+    .btn-outline:hover {
+      @apply bg-ink text-base;
+    }
+
+    .section-headline {
+      @apply font-serif text-ink text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight;
+    }
+
+    .section-headline span.accent {
+      color: var(--color-gold);
+    }
+
+    .section-subtitle {
+      @apply text-lg md:text-xl text-ink/80 max-w-2xl mx-auto leading-relaxed;
+    }
+
+    .section-label {
+      @apply inline-flex items-center gap-2 rounded-full bg-beige/60 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-sage mb-3;
+    }
+
+    .card {
+      @apply bg-base rounded-3xl border border-beige p-8 md:p-10 transition-all duration-300 focus-ring;
+    }
+
+    .card:hover {
+      @apply border-gold shadow-lg;
+      transform: translateY(-4px);
+    }
+
+    /* ----------------------------------------------------------------
+       Tryb wysokiego kontrastu (realna zmiana wyglądu)
+       ---------------------------------------------------------------- */
+    html.high-contrast {
+      --color-base: #ffffff;
+      --color-beige: #ffffff;
+    }
+
+    html.high-contrast * {
+      border-color: #000000 !important;
+    }
+
+    html.high-contrast .bg-base,
+    html.high-contrast .bg-beige,
+    html.high-contrast .glass {
+      background-color: #ffffff !important;
+    }
+
+    html.high-contrast .text-ink,
+    html.high-contrast .text-sage,
+    html.high-contrast .text-gold {
+      color: #000000 !important;
+    }
+
+    html.high-contrast .bg-sage,
+    html.high-contrast .bg-ink {
+      background-color: #000000 !important;
+      color: #ffffff !important;
+    }
+
+    html.high-contrast .bg-gold {
+      background-color: #ffd700 !important;
+      color: #000000 !important;
+    }
+
+    html.high-contrast .border-gold {
+      border-color: #000000 !important;
+    }
+
+    html.high-contrast .btn-primary {
+      border: 2px solid #000000 !important;
+    }
+
+    html.high-contrast .card {
+      border: 3px solid #000000 !important;
+    }
+
+    /* ----------------------------------------------------------------
+       Preferuje zmniejszony ruch
+       ---------------------------------------------------------------- */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="antialiased selection:bg-gold selection:text-ink">
+
+  <!-- Skip link -->
+  <a href="#main-content" class="skip-link">Przejdź do treści głównej</a>
+
+  <!-- ====================================================================
+       NAWIGACJA – Sticky Header z paskiem dostępności
+       ==================================================================== -->
+  <header class="sticky top-0 z-40 glass border-b border-beige">
+    <!-- Pasek dostępności -->
+    <div class="bg-beige border-b border-sage/20">
+      <div class="max-w-7xl mx-auto px-4 md:px-8">
+        <div class="flex flex-col md:flex-row md:items-center gap-4 py-3">
+          <div class="flex items-center gap-3 text-sm md:text-base font-medium text-sage">
+            <span class="flex items-center gap-1">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+              </svg>
+              Dostępność strony
+            </span>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <button
+              id="btn-font-normal"
+              data-font-size="normal"
+              class="focus-ring px-3 py-1.5 rounded-lg text-sage font-semibold border border-transparent hover:border-sage transition-colors"
+              aria-pressed="true"
+              title="Normalny rozmiar tekstu"
+            >
+              A
+            </button>
+            <button
+              id="btn-font-large"
+              data-font-size="large"
+              class="focus-ring px-3 py-1.5 rounded-lg text-sage font-semibold border border-transparent hover:border-sage transition-colors"
+              aria-pressed="false"
+              title="Większy tekst (A+)"
+            >
+              A<span class="text-xs">+</span>
+            </button>
+            <button
+              id="btn-font-larger"
+              data-font-size="larger"
+              class="focus-ring px-3 py-1.5 rounded-lg text-sage font-semibold border border-transparent hover:border-sage transition-colors"
+              aria-pressed="false"
+              title="Największy tekst (A++)"
+            >
+              A<span class="text-xs">++</span>
+            </button>
+            <button
+              id="btn-contrast"
+              class="focus-ring flex items-center gap-2 px-3 py-1.5 rounded-lg text-sage font-semibold border border-transparent hover:border-sage transition-colors"
+              aria-pressed="false"
+              aria-label="Tryb wysokiego kontrastu"
+              title="Tryb wysokiego kontrastu"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+              </svg>
+              <span class="hidden sm:inline">Wysoki kontrast</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Główna nawigacja -->
+    <div class="bg-base/95 backdrop-blur supports-[backdrop-filter]:bg-base/70 sticky top-0 z-40">
+      <div class="max-w-7xl mx-auto px-4 md:px-8">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 py-5 md:py-6">
+          <!-- Logo -->
+          <a href="#" class="flex items-center gap-3 group">
+            <div class="w-10 h-10 rounded-2xl bg-sage flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
+              <span class="text-base font-serif font-bold text-base">ZS</span>
+            </div>
+            <div>
+              <h1 class="font-serif font-bold text-xl tracking-tight text-ink">Złota Szałwia</h1>
+              <p class="text-xs text-sage/70 leading-none">Osiedle resortowe dla seniorów</p>
+            </div>
+          </a>
+
+          <div class="flex-grow md:flex-grow-0"></div>
+
+          <!-- Linki nawigacyjne (ukryte na smallest mobile, menu hamburger opcjonalnie) -->
+          <nav class="hidden md:flex items-center gap-8 text-base font-medium text-sage/90" aria-label="Główna nawigacja">
+            <a href="#filozofia" class="focus-ring px-3 py-2 rounded-xl hover:text-gold hover:bg-beige/40 transition-colors">Filozofia</a>
+            <a href="#udogodnienia" class="focus-ring px-3 py-2 rounded-xl hover:text-gold hover:bg-beige/40 transition-colors">Udogodnienia</a>
+            <a href="#konfigurator" class="focus-ring px-3 py-2 rounded-xl hover:text-gold hover:bg-beige/40 transition-colors">Konfigurator</a>
+            <a href="#rodzina" class="focus-ring px-3 py-2 rounded-xl hover:text-gold hover:bg-beige/40 transition-colors">Dla rodziny</a>
+            <a href="#inwestor" class="focus-ring px-3 py-2 rounded-xl hover:text-gold hover:bg-beige/40 transition-colors text-gold">Dla Inwestorów</a>
+            <a href="#kontakt" class="focus-ring btn-primary ml-4 md:ml-0 whitespace-nowrap">Umów wizytę</a>
+          </nav>
+
+          <!-- Mobilny przycisk menu (minimalny, dostępny) -->
+          <button
+            id="btn-mobile-menu"
+            class="md:hidden focus-ring p-3 rounded-lg text-ink hover:bg-beige transition-colors"
+            aria-label="Otwórz menu nawigacyjne"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+          >
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="6" x2="20" y2="6"></line>
+              <line x1="4" y1="18" x2="20" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobilne menu (proste, rozwijane) -->
+    <div id="mobile-menu" class="hidden md:hidden bg-base border-t border-beige max-w-md mx-auto px-4 pb-8">
+      <nav class="space-y-3" aria-label="Menu mobilne">
+        <a href="#filozofia" class="block focus-ring px-4 py-3 rounded-xl text-base font-medium text-sage hover:bg-beige transition-colors">Filozofia</a>
+        <a href="#udogodnienia" class="block focus-ring px-4 py-3 rounded-xl text-base font-medium text-sage hover:bg-beige transition-colors">Udogodnienia</a>
+        <a href="#konfigurator" class="block focus-ring px-4 py-3 rounded-xl text-base font-medium text-sage hover:bg-beige transition-colors">Konfigurator</a>
+        <a href="#rodzina" class="block focus-ring px-4 py-3 rounded-xl text-base font-medium text-sage hover:bg-beige transition-colors">Dla rodziny</a>
+        <a href="#inwestor" class="block focus-ring px-4 py-3 rounded-xl text-base font-medium text-gold hover:bg-beige transition-colors">Dla Inwestorów</a>
+        <a href="#kontakt" class="block focus-ring btn-primary w-full text-center mt-4">Umów wizytę</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- ====================================================================
+         HERO
+         ==================================================================== -->
+    <section class="relative pt-20 md:pt-32 pb-16 md:pb-24 overflow-hidden">
+      <div class="absolute inset-0 -z-10">
+        <img
+          src="https://picsum.photos/seed/zlota-szalwia-hero/1600/900"
+          alt=""
+          class="w-full h-full object-cover"
+          style="height: 70vh; max-height: 700px;"
+          
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-sage/95 via-sage/60 to-transparent"></div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 md:px-8 text-base relative">
+        <div class="text-center md:text-left md:max-w-3xl">
+          <div class="inline-flex items-center gap-2 rounded-full bg-gold/15 px-5 py-2 mb-6 text-gold font-semibold text-sm md:text-base">
+            <span class="w-2 h-2 rounded-full bg-gold"></span>
+            Otwarte zapisy na sezon 2027
+          </div>
+
+          <h1 class="section-headline mb-6">
+            Twój parterowy dom bez barier.<br />
+            <span class="accent">Spokój na hotelowym poziomie.</span>
+          </h1>
+
+          <p class="section-subtitle mb-10">
+            Zamknięte osiedle senioralne w stylu amerykańskiego resortu. Wolne od schodów, krawężników i trosk – aktywne
+            życie wśród rówieśników w otoczeniu zieleni, troski 24/7 i pełnej prywatności własnego domku z ogródkiem.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+            <a href="#udogodnienia" class="btn-primary w-full sm:w-auto">Poznaj osiedle</a>
+            <a href="#konfigurator" class="btn-outline w-full sm:w-auto">Sprawdź warianty zamieszkania</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sekcja zaufania / statystyki -->
+    <section class="bg-beige py-16 md:py-24 border-y border-beige">
+      <div class="max-w-7xl mx-auto px-4 md:px-8">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 text-center">
+          <div class="focus-ring p-6 md:p-8 rounded-3xl bg-base border border-beige">
+            <span class="text-gold font-serif text-4xl md:text-5xl font-bold">100%</span>
+            <p class="mt-3 text-lg font-medium text-ink">zabudowy parterowej</p>
+          </div>
+          <div class="focus-ring p-6 md:p-8 rounded-3xl bg-base border border-beige">
+            <span class="text-gold font-serif text-4xl md:text-5xl font-bold">24/7</span>
+            <p class="mt-3 text-lg font-medium text-ink">Opieka i Concierge</p>
+          </div>
+          <div class="focus-ring p-6 md:p-8 rounded-3xl bg-base border border-beige">
+            <span class="text-gold font-serif text-4xl md:text-5xl font-bold">0</span>
+            <p class="mt-3 text-lg font-medium text-ink">progów i krawężników</p>
+          </div>
+          <div class="focus-ring p-6 md:p-8 rounded-3xl bg-base border border-beige">
+            <span class="text-gold font-serif text-4xl md:text-5xl font-bold">5</span>
+            <p class="mt-3 text-lg font-medium text-ink">gwiazdkowy standard usług</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         FILAZOFIA – Życie bez barier
+         ==================================================================== -->
+    <section id="filozofia" class="py-20 md:py-32">
+      <div class="max-w-7xl mx-auto px-4 md:px-8">
+        <div class="text-center mb-16 md:mb-24">
+          <span class="section-label">Filozofia</span>
+          <h2 class="section-headline mb-6">Życie bez barier</h2>
+          <p class="section-subtitle">
+            Projektowane z myślą o komforcie osób 65+ — każdy detal usuwa ograniczenia, żebyś mógł cieszyć się
+            niezależnością i spokojem.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <!-- Karta 1 -->
+          <article class="card">
+            <div class="w-14 h-14 rounded-2xl bg-gold/15 flex items-center justify-center mb-6 text-gold">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 3v18m14 0V3m-9 9h6m0 0H7m12 0v-6c0-2.8-2.2-5-5-5H7c-2.8 0-5 2.2-5 5v6c0 2.8 2.2 5 5 5v0c2.8 0 5-2.2 5-5"></path>
+              </svg>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-ink mb-3">Brak krawężników i schodów</h3>
+            <p class="text-sage/80 leading-relaxed">
+              Cały osiedle jest parterowe. Bezprogowe przejścia, szerokie drzwi i poziomy teren pozwalają swobodnie
+              poruszać się o kuli, rollatorze lub wózku inwalidzkim.
+            </p>
+          </article>
+
+          <!-- Karta 2 -->
+          <article class="card">
+            <div class="w-14 h-14 rounded-2xl bg-gold/15 flex items-center justify-center mb-6 text-gold">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-ink mb-3">Szerokie przestrzenie</h3>
+            <p class="text-sage/80 leading-relaxed">
+              Przestronne wnętrza z miejscem na wózek i rollator, duże okna wypełniające dom naturalnym światłem i
+              wyjście na prywatny taras lub ogródek.
+            </p>
+          </article>
+
+          <!-- Karta 3 -->
+          <article class="card">
+            <div class="w-14 h-14 rounded-2xl bg-gold/15 flex items-center justify-center mb-6 text-gold">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="1"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 14a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1h0a2 2 0 0 1 2-2 2 2 0 0 1 2 2h0a1.65 1.65 0 0 0 1 1.51V17a2 2 0 0 1 2 2 2 2 0 0 1 2-2v-.09A1.65 1.65 0 0 0 19.4 15zM18 8a6 6 0 0 0-6-6 6 6 0 0 0-6 6 6 6 0 0 0 6 6 6 6 0 0 0 6-6z"></path>
+              </svg>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-ink mb-3">Inteligentny system SOS</h3>
+            <p class="text-sage/80 leading-relaxed">
+              Dyskretne przyciski SOS w każdym pomieszczeniu – na wciskanie lub przez głos. Połączenie z dyżurnym
+              opiekunem w ciągu kilku sekund, 24 godziny na dobę.
+            </p>
+          </article>
+
+          <!-- Karta 4 -->
+          <article class="card">
+            <div class="w-14 h-14 rounded-2xl bg-gold/15 flex items-center justify-center mb-6 text-gold">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-ink mb-3">Własny domek z ogródkiem</h3>
+            <p class="text-sage/80 leading-relaxed">
+              Pełna prywatność własnego domu na parterze z prywatnym ogrodem, podwyższonymi grządkami i miejscem na
+              kwiaty – bez wspólnych klatek schodowych i hałasu bloku.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CONCIERGE + PUNKT MEDYCZNY 24/7
+         ==================================================================== -->
+    <section id="concierge" class="py-20 md:py-32 bg-beige">
+      <div class="max-w-7xl mx-auto px-4 md:px-8">
+        <div class="lg:grid lg:grid-cols-2 lg:gap-16 items-center">
+          <div class="mb-12 lg:mb-0 order-2 lg:order-1">
+            <div class="relative">
+              <img
+                src="https://picsum.photos/seed/zlota-szalwia-lobby/800/600"
+                alt="Eleganckie lobby osiedla z wygodnymi fotelami"
+                class="rounded-3xl shadow-xl border border-beige"
+                
+              />
+              <div class="absolute -bottom-6 -left-6 w-32 bg-gold rounded-2xl p-4 shadow-lg">
+                <p class="font-serif font-bold text-ink">Concierge</p>
+                <p class="text-xs text-sage/90">Osobiste wsparcie codzienne</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-1 order-1 lg:order-2 space-y-8">
+            <div class="focus-ring card h-full">
+              <div class="flex items-start gap-4 mb-6">
+                <div class="w-12 h-12 rounded-2xl bg-gold/20 flex items-center justify-center text-gold shrink-0">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-serif text-2xl font-bold text-ink mb-1">Twój osobisty Concierge</h3>
+                  <p class="text-sage/80">Codzienne wsparcie na poziomie 5-gwiazdkowego hotelu.</p>
+                </div>
+              </div>
+              <ul class="space-y-4">
+                <li class="flex items-start gap-3">
+                  <span class="w-5 h-5 rounded-full bg-gold text-ink text-[10px] flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                  <span class="text-sage/90">Zakupy i dostawy do domu</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-5 h-5 rounded-full bg-gold text-ink text-[10px] flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                  <span class="text-sage/90">Apteka i dostawa leków</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-5 h-5 rounded-full bg-gold text-ink text-[10px] flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                  <span class="text-sage/90">Złota rączka i drobne naprawy</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-5 h-5 rounded-full bg-gold text-ink text-[10px] flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                  <span class="text-sage/90">Meleks i transport na osiedlu</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-5 h-5 rounded-full bg-gold text-ink text-[10px] flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                  <span class="text-sage/90">Pralnia i prasowanie</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-5 h-5 rounded-full bg-gold text-ink text-[10px] flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                  <span class="text-sage/90">Rezerwacje w Bistro i bilety na wydarzenia</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="focus-ring card h-full bg-sage text-base">
+              <div class="flex items-start gap-4 mb-6">
+                <div class="w-12 h-12 rounded-2xl bg-gold flex items-center justify-center text-ink shrink-0">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                    <polyline points="22 12 18 12 15 21 9 21 6 12 2 12"></polyline>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-serif text-2xl font-bold text-base mb-1">Punkt Medyczny 24/7</h3>
+                  <p class="text-gold/90 text-sm">Opieka zdrowotna na miejscu, całą dobę.</p>
+                </div>
+              </div>
+              <ul class="space-y-4 text-base/90">
+                <li class="flex items-start gap-3">
+                  <span class="w-5 h-5 rounded-full bg-base text-sage text-[10px] flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                  <span>Pielęgniarka na miejscu całą dobę</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-5 h-5 rounded-full bg-base text-sage text-[10px] flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                  <span>Wizyty lekarza rodzinnego i specjalistów</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-5 h-5 rounded-full bg-base text-sage text-[10px] flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                  <span>Rehabilitacja i fizjoterapia</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-5 h-5 rounded-full bg-base text-sage text-[10px] flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                  <span>Koordynacja z apteką i szpitalami</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-5 h-5 rounded-full bg-base text-sage text-[10px] flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                  <span>System SOS połączony z punktem medycznym</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         UDOGODNIENIA I ŻYCIE SPOŁECZNE – interaktywne zakładki
+         ==================================================================== -->
+    <section id="udogodnienia" class="py-20 md:py-32">
+      <div class="max-w-7xl mx-auto px-4 md:px-8">
+        <div class="text-center mb-16 md:mb-24">
+          <span class="section-label">Udogodnienia</span>
+          <h2 class="section-headline mb-6">Życie społeczne jak w resortach</h2>
+          <p class="section-subtitle">
+            Bistro, strefa wellness, ogrody i apartamenty gościnne – wszystko na parterze, bez barier, na wyciągnięcie
+            ręki.
+          </p>
+        </div>
+
+        <!-- Zakładki -->
+        <div class="tablist" role="tablist" aria-label="Kategorie udogodnień">
+          <button
+            role="tab"
+            id="tab-wszystkie"
+            aria-controls="panel-wszystkie"
+            aria-selected="true"
+            class="focus-ring tab-btn active px-6 py-3 rounded-2xl text-base font-medium text-sage border-b-2 border-gold bg-beige transition-colors"
+          >
+            Wszystkie
+          </button>
+          <button
+            role="tab"
+            id="tab-bistro"
+            aria-controls="panel-bistro"
+            aria-selected="false"
+            class="focus-ring tab-btn px-6 py-3 rounded-2xl text-base font-medium text-sage/60 hover:text-gold hover:bg-beige/40 transition-colors"
+          >
+            Bistro & Catering
+          </button>
+          <button
+            role="tab"
+            id="tab-wellness"
+            aria-controls="panel-wellness"
+            aria-selected="false"
+            class="focus-ring tab-btn px-6 py-3 rounded-2xl text-base font-medium text-sage/60 hover:text-gold hover:bg-beige/40 transition-colors"
+          >
+            Wellness i Tężnia
+          </button>
+          <button
+            role="tab"
+            id="tab-ogrody"
+            aria-controls="panel-ogrody"
+            aria-selected="false"
+            class="focus-ring tab-btn px-6 py-3 rounded-2xl text-base font-medium text-sage/60 hover:text-gold hover:bg-beige/40 transition-colors"
+          >
+            Ogrody i Grządki
+          </button>
+          <button
+            role="tab"
+            id="tab-goscinnie"
+            aria-controls="panel-goscinnie"
+            aria-selected="false"
+            class="focus-ring tab-btn px-6 py-3 rounded-2xl text-base font-medium text-sage/60 hover:text-gold hover:bg-beige/40 transition-colors"
+          >
+            Apartamenty Gościnne
+          </button>
+          <button
+            role="tab"
+            id="tab-zwierzeta"
+            aria-controls="panel-zwierzeta"
+            aria-selected="false"
+            class="focus-ring tab-btn px-6 py-3 rounded-2xl text-base font-medium text-sage/60 hover:text-gold hover:bg-beige/40 transition-colors"
+          >
+            Strefa Pet-Friendly
+          </button>
+        </div>
+
+        <div class="mt-12 md:mt-16">
+          <!-- Panel: Wszystkie -->
+          <div id="panel-wszystkie" role="tabpanel" aria-labelledby="tab-wszystkie" class="tab-panel">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+              <article class="focus-ring card group">
+                <div class="aspect-video rounded-3xl overflow-hidden border border-beige mb-5 relative">
+                  <img
+                    src="https://picsum.photos/seed/zlota-szalwia-bistro/600/400"
+                    alt="Bistro osiedla"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    
+                  />
+                </div>
+                <h3 class="font-serif text-xl font-bold text-ink mb-2">Bistro & Catering</h3>
+                <p class="text-sage/80 leading-relaxed">
+                  Zdrowe, sezonowe posiłki serwowane w eleganckiej jadalni lub dostarczone pod same drzwi twojego domku.
+                </p>
+              </article>
+
+              <article class="focus-ring card group">
+                <div class="aspect-video rounded-3xl overflow-hidden border border-beige mb-5 relative">
+                  <img
+                    src="https://picsum.photos/seed/zlota-szalwia-wellness/600/400"
+                    alt="Strefa wellness"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    
+                  />
+                </div>
+                <h3 class="font-serif text-xl font-bold text-ink mb-2">Strefa Wellness i Tężnia</h3>
+                <p class="text-sage/80 leading-relaxed">
+                  Basen, sauna, tężnia solna i gabinety masażu – relaks i dbanie o zdrowie bez wychodzenia z osiedla.
+                </p>
+              </article>
+
+              <article class="focus-ring card group">
+                <div class="aspect-video rounded-3xl overflow-hidden border border-beige mb-5 relative">
+                  <img
+                    src="https://picsum.photos/seed/zlota-szalwia-garden/600/400"
+                    alt="Ogród z grządkami"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    
+                  />
+                </div>
+                <h3 class="font-serif text-xl font-bold text-ink mb-2">Ogród i podwyższone grządki</h3>
+                <p class="text-sage/80 leading-relaxed">
+                  Ogrody dostępne bez schodów, z podwyższonymi grządkami wygodnymi do pielęgnacji na siedząco i stojąco.
+                </p>
+              </article>
+
+              <article class="focus-ring card group">
+                <div class="aspect-video rounded-3xl overflow-hidden border border-beige mb-5 relative">
+                  <img
+                    src="https://picsum.photos/seed/zlota-szalwia-guest/600/400"
+                    alt="Apartamenty gościnne"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    
+                  />
+                </div>
+                <h3 class="font-serif text-xl font-bold text-ink mb-2">Apartamenty gościnne</h3>
+                <p class="text-sage/80 leading-relaxed">
+                  Komfortowe pokoje dla wnuków i dzieci, dzięki którym rodzina może zostać na dłużej – na parterze, blisko
+                  ciebie.
+                </p>
+              </article>
+
+              <article class="focus-ring card group">
+                <div class="aspect-video rounded-3xl overflow-hidden border border-beige mb-5 relative">
+                  <img
+                    src="https://picsum.photos/seed/zlota-szalwia-pet/600/400"
+                    alt="Strefa dla zwierząt"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    
+                  />
+                </div>
+                <h3 class="font-serif text-xl font-bold text-ink mb-2">Strefa Pet-Friendly</h3>
+                <p class="text-sage/80 leading-relaxed">
+                  Twoje zwierzę jest mile widziane. Wybiegi, miejsca spacerowe i opieka nad pupilami podczas twojej nieobecności.
+                </p>
+              </article>
+
+              <article class="focus-ring card group">
+                <div class="aspect-video rounded-3xl overflow-hidden border border-beige mb-5 relative">
+                  <img
+                    src="https://picsum.photos/seed/zlota-szalwia-club/600/400"
+                    alt="Klub seniora"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    
+                  />
+                </div>
+                <h3 class="font-serif text-xl font-bold text-ink mb-2">Klub seniora i warsztaty</h3>
+                <p class="text-sage/80 leading-relaxed">
+                  Zajęcia artystyczne, wykłady, tańce i spotkania tematyczne – aktywne życie wśród rówieśników.
+                </p>
+              </article>
+            </div>
+          </div>
+
+          <!-- Panele kategorii (ukryte domyślnie, pokazywane przez JS) -->
+          <div id="panel-bistro" role="tabpanel" aria-labelledby="tab-bistro" class="tab-panel hidden">
+            <p class="text-lg text-sage">Wybierz spośród trzech dań dziennie, menu dietetyczne konsultowane z dietetykiem, serwis pokojowy na życzenie.</p>
+          </div>
+          <div id="panel-wellness" role="tabpanel" aria-labelledby="tab-wellness" class="tab-panel hidden">
+            <p class="text-lg text-sage">Basen wewnętrzny, sauna, tężnia solna, gabinety masażu i rehabilitacji otwarte codziennie.</p>
+          </div>
+          <div id="panel-ogrody" role="tabpanel" aria-labelledby="tab-ogrody" class="tab-panel hidden">
+            <p class="text-lg text-sage">Podwyższone grządki, szklarnia, ławki w cieniu drzew i ścieżki spacerowe bez żadnych progów.</p>
+          </div>
+          <div id="panel-goscinnie" role="tabpanel" aria-labelledby="tab-goscinnie" class="tab-panel hidden">
+            <p class="text-lg text-sage">Apartamenty gościnne z pełnym équipementem, rezerwowalne przez concierge dla rodziny i wnuków.</p>
+          </div>
+          <div id="panel-zwierzeta" role="tabpanel" aria-labelledby="tab-zwierzeta" class="tab-panel hidden">
+            <p class="text-lg text-sage">Psy i koty mile widziane – wybiegi, kosmetyka dla zwierząt i opieka podczas wyjazdów właściciela.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         KONFIGURATOR / KALKULATOR „Jak chcesz zamieszkać?”
+         ==================================================================== -->
+    <section id="konfigurator" class="py-20 md:py-32 bg-beige border-y border-beige">
+      <div class="max-w-7xl mx-auto px-4 md:px-8">
+        <div class="text-center mb-16 md:mb-24">
+          <span class="section-label">Konfigurator</span>
+          <h2 class="section-headline mb-6">Jak chcesz zamieszkać?</h2>
+          <p class="section-subtitle">
+            Wybierz model zamieszkania i pakiet opieki – szacunkowa miesięczna opłata przeliczy się automatycznie.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8">
+          <!-- Lewa strona: sterowanie -->
+          <div class="lg:col-span-5 space-y-8">
+            <div class="focus-ring card h-full">
+              <h3 class="font-serif text-2xl font-bold text-ink mb-6">1. Wybierz model zamieszkania</h3>
+              <div role="radiogroup" aria-label="Model zamieszkania" class="space-y-4">
+                <button
+                  type="button"
+                  class="model-btn active focus-ring w-full flex items-center justify-between gap-4 px-6 py-5 rounded-2xl border border-beige bg-base text-left hover:bg-beige/60 transition-all text-base"
+                  data-model="ownership"
+                  aria-pressed="true"
+                >
+                  <div>
+                    <h4 class="font-semibold text-ink">Zakup na własność + abonament</h4>
+                    <p class="text-sm text-sage/80">Własność nieruchomości + miesięczny abonament opieki</p>
+                  </div>
+                  <span class="text-gold font-serif text-xl font-bold">od <span id="price-ownership">—</span>/mc</span>
+                </button>
+                <button
+                  type="button"
+                  class="model-btn focus-ring w-full flex items-center justify-between gap-4 px-6 py-5 rounded-2xl border border-beige bg-base text-left hover:bg-beige/60 transition-all text-base"
+                  data-model="rental"
+                  aria-pressed="false"
+                >
+                  <div>
+                    <h4 class="font-semibold text-ink">Najem All-Inclusive</h4>
+                    <p class="text-sm text-sage/80">Wszystko w jednej miesięcznej opłacie, bez wkładu własnego</p>
+                  </div>
+                  <span class="text-gold font-serif text-xl font-bold">od <span id="price-rental">—</span>/mc</span>
+                </button>
+                <button
+                  type="button"
+                  class="model-btn focus-ring w-full flex items-center justify-between gap-4 px-6 py-5 rounded-2xl border border-beige bg-base text-left hover:bg-beige/60 transition-all text-base"
+                  data-model="exchange"
+                  aria-pressed="false"
+                >
+                  <div>
+                    <h4 class="font-semibold text-ink">Program „Zamiana mieszkania”</h4>
+                    <p class="text-sm text-sage/80">Wymień swoje mieszkanie na domek w osiedlu z dopłatą</p>
+                  </div>
+                  <span class="text-gold font-serif text-xl font-bold">od <span id="price-exchange">—</span>/mc</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="focus-ring card h-full">
+              <h3 class="font-serif text-2xl font-bold text-ink mb-6">2. Wybierz pakiet opieki i usług</h3>
+              <div role="radiogroup" aria-label="Pakiet opieki" class="space-y-4">
+                <button
+                  type="button"
+                  class="package-btn active focus-ring w-full flex items-start gap-4 px-6 py-5 rounded-2xl border border-gold bg-gold/10 text-left hover:bg-gold/20 transition-all text-base"
+                  data-package="basic"
+                  aria-pressed="true"
+                >
+                  <span class="w-5 h-5 rounded-full border-2 border-gold shrink-0 mt-[6px]"></span>
+                  <div>
+                    <h4 class="font-semibold text-ink">Podstawowy</h4>
+                    <p class="text-sm text-sage/80">Opieka 24/7, SOS, concierge, bezpieczeństwo</p>
+                  </div>
+                </button>
+                <button
+                  type="button"
+                  class="package-btn focus-ring w-full flex items-start gap-4 px-6 py-5 rounded-2xl border border-sage/30 bg-base text-left hover:bg-beige/60 transition-all text-base"
+                  data-package="comfort"
+                  aria-pressed="false"
+                >
+                  <span class="w-5 h-5 rounded-full border-2 border-sage/30 shrink-0 mt-[6px]"></span>
+                  <div>
+                    <h4 class="font-semibold text-ink">Komfort z wyżywieniem</h4>
+                    <p class="text-sm text-sage/80">Wszystko z Podstawowego + trzy posiłki dziennie</p>
+                  </div>
+                </button>
+                <button
+                  type="button"
+                  class="package-btn focus-ring w-full flex items-start gap-4 px-6 py-5 rounded-2xl border border-sage/30 bg-base text-left hover:bg-beige/60 transition-all text-base"
+                  data-package="medical"
+                  aria-pressed="false"
+                >
+                  <span class="w-5 h-5 rounded-full border-2 border-sage/30 shrink-0 mt-[6px]"></span>
+                  <div>
+                    <h4 class="font-semibold text-ink">Medyczny Plus</h4>
+                    <p class="text-sm text-sage/80">Wszystko z Komfortu + opieka pielęgniarska, rehabilitacja</p>
+                  </div>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Prawa strona: wynik -->
+          <div class="lg:col-span-7">
+            <div class="focus-ring card h-full flex flex-col">
+              <div class="p-8 md:p-12">
+                <h3 class="font-serif text-2xl font-bold text-ink mb-8">Szacunkowa miesięczna opłata</h3>
+
+                <div class="text-center mb-10">
+                  <span class="text-ink text-lg font-medium tracking-wider uppercase">Szacunkowo miesięcznie</span>
+                  <div class="mt-2 flex items-baseline justify-center gap-2">
+                    <span id="result-price" class="font-serif text-7xl md:text-8xl font-bold text-ink">3 400</span>
+                    <span class="font-serif text-3xl md:text-4xl font-bold text-gold">zł</span>
+                    <span class="text-sage/60 text-lg align-bottom">/mc</span>
+                  </div>
+                  <p id="result-note" class="mt-4 text-sage/80 text-sm md:text-base">
+                    Model: Najem All-Inclusive • Pakiet: Podstawowy
+                  </p>
+                </div>
+
+                <div class="space-y-3 mb-10">
+                  <h4 class="font-serif text-lg font-bold text-ink">Co zawiera wybrany pakiet:</h4>
+                  <ul id="result-list" class="space-y-2 text-sage/90 leading-relaxed">
+                    <!-- wypełnione przez JS -->
+                  </ul>
+                </div>
+
+                <div class="pt-8 border-t border-beige flex flex-col sm:flex-row gap-4 justify-center md:justify-start items-center">
+                  <a href="#kontakt" class="btn-primary w-full sm:w-auto">Umów wizytę i wycenę</a>
+                  <a href="#inwestor" class="btn-outline w-full sm:w-auto">Dla Inwestorów</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SPOKÓJ DUCHA DLA CAŁEJ RODZINY
+         ==================================================================== -->
+    <section id="rodzina" class="py-20 md:py-32">
+      <div class="max-w-7xl mx-auto px-4 md:px-8">
+        <div class="text-center mb-16 md:mb-24">
+          <span class="section-label">Dla rodziny</span>
+          <h2 class="section-headline mb-6">Spokój ducha dla całej rodziny</h2>
+          <p class="section-subtitle">
+            Dlaczego osiedle resortowe jest bezpieczniejsze i wygodniejsze niż mieszkanie w bloku bez windy.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <article class="focus-ring card">
+            <div class="w-16 h-16 rounded-2xl bg-beige flex items-center justify-center mb-6 text-gold">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-ink mb-3">Bez schodów i krawężników</h3>
+            <p class="text-sage/80 leading-relaxed">
+              W bloku bez windy jedno przewrócenie na schodach to poważny uraz. Tu wszystko jest na jednym poziomie –
+              bezpiecznie na co dzień.
+            </p>
+          </article>
+
+          <article class="focus-ring card">
+            <div class="w-16 h-16 rounded-2xl bg-beige flex items-center justify-center mb-6 text-gold">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-ink mb-3">Opieka 24/7 i transparentność</h3>
+            <p class="text-sage/80 leading-relaxed">
+              Masz stały kontakt z opiekunami i dostęp do informacji o zdrowiu i samopoczuciu bliskiej osoby – bez
+              niepewności i zgadywania.
+            </p>
+          </article>
+
+          <article class="focus-ring card">
+            <div class="w-16 h-16 rounded-2xl bg-beige flex items-center justify-center mb-6 text-gold">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="3" y1="9" x2="21" y2="9"></line>
+                <line x1="9" y1="21" x2="9" y2="9"></line>
+              </svg>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-ink mb-3">Rodzina zawsze mile widziana</h3>
+            <p class="text-sage/80 leading-relaxed">
+              Wizyty bez ograniczeń, apartamenty gościnne dla dzieci i wnuków, wspólne posiłki w Bistro – rodzina
+              pozostaje blisko, na co dzień.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         STREFA INWESTORA
+         ==================================================================== -->
+    <section id="inwestor" class="py-20 md:py-32 bg-sage text-base">
+      <div class="max-w-7xl mx-auto px-4 md:px-8">
+        <div class="text-center mb-16 md:mb-24">
+          <span class="section-label inline-block mb-4" style="color: var(--color-gold)">Strefa Inwestora</span>
+          <h2 class="font-serif text-4xl md:text-5xl font-bold text-base mb-6">Inwestuj w Silver Economy</h2>
+          <p class="text-lg text-sage/70 max-w-2xl mx-auto leading-relaxed">
+            Starzejące się społeczeństwo w Polsce i rosnące zapotrzebowanie na nowoczesne mieszkalnictwo senioralne.
+            Model hybrydowy łączący CAPEX ze stały przychodem cyklicznym (MRR).
+          </p>
+        </div>
+
+        <!-- 3 metryki -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16 md:mb-24">
+          <div class="focus-ring p-8 rounded-3xl bg-gold/10 border border-gold/20 text-center">
+            <span class="text-gold font-serif text-5xl font-bold block">32 mld zł</span>
+            <p class="text-sage/60 text-sm mt-3 font-medium">Rynek opieki długoterminowej w Polsce (potencjał 2030)</p>
+          </div>
+          <div class="focus-ring p-8 rounded-3xl bg-gold/10 border border-gold/20 text-center">
+            <span class="text-gold font-serif text-5xl font-bold block">CAPEX + MRR</span>
+            <p class="text-sage/60 text-sm mt-3 font-medium">Model hybrydowy: wkład inwestycyjny + stały czynsz i abonament</p>
+          </div>
+          <div class="focus-ring p-8 rounded-3xl bg-gold/10 border border-gold/20 text-center">
+            <span class="text-gold font-serif text-5xl font-bold block">8–10%</span>
+            <p class="text-sage/60 text-sm mt-3 font-medium">Szacunkowa stopa zwrotu z najmu senioralnego (lokacje premium)</p>
+          </div>
+        </div>
+
+        <!-- CTA + modal trigger -->
+        <div class="text-center">
+          <button
+            id="btn-investor-modal"
+            class="focus-ring btn-primary w-full md:w-auto lg:px-10 py-5 text-lg"
+          >
+            Pobierz Biznesplan / Memorandum Inwestycyjne
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         FAQ – interaktywny akordeon
+         ==================================================================== -->
+    <section id="faq" class="py-20 md:py-32 bg-beige">
+      <div class="max-w-7xl mx-auto px-4 md:px-8">
+        <div class="text-center mb-16 md:mb-24">
+          <span class="section-label">FAQ</span>
+          <h2 class="section-headline mb-6">Często zadawane pytania</h2>
+          <p class="section-subtitle">
+            Wszystko, co chcielibyście wiedzieć o życiu w Złotej Szałwii, zanim podejmiecie decyzję.
+          </p>
+        </div>
+
+        <div class="max-w-3xl mx-auto space-y-4" id="faq-list">
+          <div class="faq-item focus-ring card" data-open="false">
+            <button class="faq-btn w-full flex justify-between items-center py-5 text-left text-base" aria-expanded="false" aria-controls="faq-1">
+              <span class="font-semibold text-ink">Czy mogę mieszkać ze zwierzęciem?</span>
+              <svg class="faq-icon w-5 h-5 text-gold transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div id="faq-1" class="faq-content hidden pt-0 pb-5 text-sage/90 leading-relaxed">
+              Tak. Złota Szałwia jest osiedlem pet-friendly. Posiadamy wybiegi dla psów, miejsca spacerowe oraz
+              opiekę nad pupilami podczas twojej nieobecności (np. podczas wyjazdu sanatoryjnego).
+            </div>
+          </div>
+
+          <div class="faq-item focus-ring card" data-open="false">
+            <button class="faq-btn w-full flex justify-between items-center py-5 text-left text-base" aria-expanded="false" aria-controls="faq-2">
+              <span class="font-semibold text-ink">Co jeśli stan zdrowia się pogorszy?</span>
+              <svg class="faq-icon w-5 h-5 text-gold transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div id="faq-2" class="faq-content hidden pt-0 pb-5 text-sage/90 leading-relaxed">
+              Punkt Medyczny działa 24/7. Opieka pielęgniarska na miejscu, pakiet Medyczny Plus obejmuje rehabilitację,
+              wizyty lekarza i koordynację z szpitalami – zmiana pakietu jest możliwa w każdej chwili.
+            </div>
+          </div>
+
+          <div class="faq-item focus-ring card" data-open="false">
+            <button class="faq-btn w-full flex justify-between items-center py-5 text-left text-base" aria-expanded="false" aria-controls="faq-3">
+              <span class="font-semibold text-ink">Czy rodzina może przyjeżdżać bez ograniczeń?</span>
+              <svg class="faq-icon w-5 h-5 text-gold transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div id="faq-3" class="faq-content hidden pt-0 pb-5 text-sage/90 leading-relaxed">
+              Tak. Rodzina może odwiedzać cię bez ograniczeń, a Apartamenty Gościnne pozwalają bliskim zostać na dłużej
+              – na parterze, w komfortowych warunkach.
+            </div>
+          </div>
+
+          <div class="faq-item focus-ring card" data-open="false">
+            <button class="faq-btn w-full flex justify-between items-center py-5 text-left text-base" aria-expanded="false" aria-controls="faq-4">
+              <span class="font-semibold text-ink">Jak działa program zamiany mieszkania?</span>
+              <svg class="faq-icon w-5 h-5 text-gold transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div id="faq-4" class="faq-content hidden pt-0 pb-5 text-sage/90 leading-relaxed">
+              Wymieniasz swoje dotychczasowe mieszkanie na domek w naszym osiedlu z pequeñas lub większą dopłatą,
+              zależnie od wybranego wariantu. Pomagamy w wycenie i formalnościach.
+            </div>
+          </div>
+
+          <div class="faq-item focus-ring card" data-open="false">
+            <button class="faq-btn w-full flex justify-between items-center py-5 text-left text-base" aria-expanded="false" aria-controls="faq-5">
+              <span class="font-semibold text-ink">Czy na osiedlu są schody?</span>
+              <svg class="faq-icon w-5 h-5 text-gold transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div id="faq-5" class="faq-content hidden pt-0 pb-5 text-sage/90 leading-relaxed">
+              Nie. Całe osiedle jest parterowe – 0 schodów, 0 krawężników, bezprogowe przejścia wszędzie, także do
+              ogrodu i Strefy Wellness.
+            </div>
+          </div>
+
+          <div class="faq-item focus-ring card" data-open="false">
+            <button class="faq-btn w-full flex justify-between items-center py-5 text-left text-base" aria-expanded="false" aria-controls="faq-6">
+              <span class="font-semibold text-ink">Jak wygląda wyżywienie?</span>
+              <svg class="faq-icon w-5 h-5 text-gold transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div id="faq-6" class="faq-content hidden pt-0 pb-5 text-sage/90 leading-relaxed">
+              Trzy posiłki dziennie w Bistro & Catering, menu sezonowe konsultowane z dietetykiem, diety specjalne na
+              życzenie oraz serwis pokojowy do twojego domku.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         FORMULARZ KONTAKTOWY + STOPKA
+         ==================================================================== -->
+    <section id="kontakt" class="py-20 md:py-32">
+      <div class="max-w-7xl mx-auto px-4 md:px-8">
+        <div class="lg:grid lg:grid-cols-12 gap-16 lg:gap-8 items-start">
+          <!-- Formularz -->
+          <div class="lg:col-span-7">
+            <div class="focus-ring card h-full">
+              <div class="p-8 md:p-12">
+                <div class="text-center mb-10 md:mb-12">
+                  <span class="section-label block mb-4">Napisz do nas</span>
+                  <h2 class="font-serif text-3xl md:text-4xl font-bold text-ink mb-4">Umów wizytę lub skontaktuj się z nami</h2>
+                  <p class="text-sage/80 max-w-lg mx-auto">Wybierz temat, który najlepiej opisuje twoją sytuację – odpowiemy w ciągu jednego dnia roboczego.</p>
+                </div>
+
+                <form id="contact-form" novalidate class="space-y-6" aria-label="Formularz kontaktowy">
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="form-field">
+                      <label for="imie" class="block text-base font-medium text-ink mb-2">Imię i nazwisko <span class="text-gold" aria-hidden="true">*</span></label>
+                      <input
+                        type="text"
+                        id="imie"
+                        name="imie"
+                        required
+                        placeholder="Jan Kowalski"
+                        class="focus-ring w-full rounded-2xl border border-beige bg-base px-5 py-4 text-base text-ink transition-colors focus:border-gold focus:ring-2 focus:ring-gold/20"
+                        aria-required="true"
+                      />
+                      <p class="imie-error text-red-600 text-sm mt-2 hidden">Proszę podać imię i nazwisko.</p>
+                    </div>
+                    <div class="form-field">
+                      <label for="email" class="block text-base font-medium text-ink mb-2">Adres e-mail <span class="text-gold" aria-hidden="true">*</span></label>
+                      <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        required
+                        placeholder="jan@example.pl"
+                        class="focus-ring w-full rounded-2xl border border-beige bg-base px-5 py-4 text-base text-ink transition-colors focus:border-gold focus:ring-2 focus:ring-gold/20"
+                        aria-required="true"
+                      />
+                      <p class="email-error text-red-600 text-sm mt-2 hidden">Proszę podać poprawny adres e-mail.</p>
+                    </div>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="telefon" class="block text-base font-medium text-ink mb-2">Numer telefonu</label>
+                    <input
+                      type="tel"
+                      id="telefon"
+                      name="telefon"
+                      placeholder="+48 600 000 000"
+                      class="focus-ring w-full rounded-2xl border border-beige bg-base px-5 py-4 text-base text-ink transition-colors focus:border-gold focus:ring-2 focus:ring-gold/20"
+                    />
+                  </div>
+
+                  <div class="form-field">
+                    <label for="temat" class="block text-base font-medium text-ink mb-2">Temat wiadomości <span class="text-gold" aria-hidden="true">*</span></label>
+                    <select
+                      id="temat"
+                      name="temat"
+                      required
+                      class="focus-ring w-full rounded-2xl border border-beige bg-base px-5 py-4 text-base text-ink transition-colors focus:border-gold focus:ring-2 focus:ring-gold/20 appearance-none"
+                      aria-required="true"
+                    >
+                      <option value="" disabled selected>Wybierz temat</option>
+                      <option value="dla-siebie">Dla siebie – chcę zamieszkać w osiedlu</option>
+                      <option value="dla-rodzica">Dla rodzica – szukam miejsca dla bliskiej osoby</option>
+                      <option value="inwestor">Jestem inwestorem – interesuje mnie Silver Economy</option>
+                    </select>
+                    <p class="temat-error text-red-600 text-sm mt-2 hidden">Proszę wybrać temat.</p>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="wiadomosc" class="block text-base font-medium text-ink mb-2">Wiadomość</label>
+                    <textarea
+                      id="wiadomosc"
+                      name="wiadomosc"
+                      rows="4"
+                      placeholder="Napisz kilka słów o swoich potrzebach..."
+                      class="focus-ring w-full rounded-2xl border border-beige bg-base px-5 py-4 text-base text-ink transition-colors focus:border-gold focus:ring-2 focus:ring-gold/20"
+                    ></textarea>
+                  </div>
+
+                  <button
+                    type="submit"
+                    class="btn-primary w-full py-5 text-lg"
+                  >
+                    Wyślij wiadomość
+                  </button>
+                </form>
+
+                <!-- Komunikat potwierdzenia -->
+                <div id="contact-success" class="hidden mt-8 p-8 rounded-3xl bg-gold/10 border border-gold/20 text-center">
+                  <div class="w-14 h-14 rounded-full bg-gold text-ink flex items-center justify-center mx-auto mb-4 text-2xl font-bold">✓</div>
+                  <h3 class="font-serif text-2xl font-bold text-ink mb-2">Dziękujemy!</h3>
+                  <p class="text-sage/80 max-w-md mx-auto">Twoja wiadomość została wysłana. Skontaktujemy się z Państwem w ciągu jednego dnia roboczego.</p>
+                  <button
+                    type="button"
+                    id="btn-reset-form"
+                    class="mt-6 focus-ring text-sm font-semibold text-gold hover:underline"
+                  >
+                    Wpisz ponownie
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Informacje kontaktowe po prawej -->
+          <div class="lg:col-span-5 space-y-8">
+            <div class="focus-ring card h-full p-8 md:p-10">
+              <h3 class="font-serif text-2xl font-bold text-ink mb-4">Złota Szałwia – Biuro Sprzedaży</h3>
+              <p class="text-sage/80 mb-6 leading-relaxed">
+                Odwiedź nas osobiście na parterze presentsji lub umów wizytę przez formularz. Nasi konsultanci
+                oprowadzą Państwa po osiedlu i odpowiedzą na wszystkie pytania.
+              </p>
+              <ul class="space-y-5">
+                <li class="flex items-start gap-4">
+                  <div class="w-10 h-10 rounded-2xl bg-beige flex items-center justify-center text-gold shrink-0">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                      <circle cx="8.5" cy="7" r="4"></circle>
+                      <polyline points="17 17 13 17 9 21 5 21"></polyline>
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="font-medium text-ink">Osiedle „Złota Szałwia”</p>
+                    <p class="text-sage/80 text-sm">ul. Słoneczna 12, 05-074 Halinów, woj. mazowieckie</p>
+                  </div>
+                </li>
+                <li class="flex items-start gap-4">
+                  <div class="w-10 h-10 rounded-2xl bg-beige flex items-center justify-center text-gold shrink-0">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                  </div>
+                  <div>
+                    <p class="font-medium text-ink">Biuro Sprzedaży</p>
+                    <p class="text-sage/80 text-sm">+48 22 123 45 67<br />pn.–pt. 8:00–18:00, sob. 9:00–14:00</p>
+                  </div>
+                </li>
+                <li class="flex items-start gap-4">
+                  <div class="w-10 h-10 rounded-2xl bg-beige flex items-center justify-center text-gold shrink-0">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                  </div>
+                  <div>
+                    <p class="font-medium text-ink">E-mail</p>
+                    <p class="text-sage/80 text-sm">biuro@zlota-szalwia.pl<br />inwestorzy@zlota-szalwia.pl</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <div class="focus-ring card h-full p-8 md:p-10 bg-beige">
+              <h3 class="font-serif text-xl font-bold text-ink mb-4">Dostępność</h3>
+              <p class="text-sage/80 text-sm leading-relaxed mb-4">
+                Strona spełnia wymogi WCAG AAA: kontrast ≥ 7:1, skalowanie tekstu, tryb wysokiego kontrastu,
+                nawigacja klawiaturą i czytnikami ekranu.
+              </p>
+              <a href="#" class="focus-ring inline-flex items-center gap-2 text-gold font-medium hover:underline">Oświadczenie o dostępności</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stopka -->
+      <footer class="mt-16 md:mt-24 border-t border-beige py-12 md:py-16">
+        <div class="max-w-7xl mx-auto px-4 md:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-xl bg-sage flex items-center justify-center">
+              <span class="text-xs font-serif font-bold text-base">ZS</span>
+            </div>
+            <div>
+              <div class="font-serif font-bold text-lg text-ink">Złota Szałwia</div>
+              <div class="text-xs text-sage/70">Osiedle resortowe dla seniorów</div>
+            </div>
+          </div>
+
+          <nav class="flex gap-6 md:gap-8 text-sm font-medium text-sage/80" aria-label="Stopka nawigacja">
+            <a href="#" class="focus-ring hover:text-gold transition-colors">Polityka prywatności</a>
+            <a href="#" class="focus-ring hover:text-gold transition-colors">Regulamin</a>
+            <a href="#" class="focus-ring hover:text-gold transition-colors">Dla Inwestorów</a>
+            <a href="#" class="focus-ring hover:text-gold transition-colors">Kontakt</a>
+          </nav>
+
+          <p class="text-xs text-sage/60">© 2026 Złota Szałwia Sp. z o.o. Wszelkie prawa zastrzeżone.</p>
+        </div>
+      </footer>
+    </section>
+
+  </main>
+
+  <!-- ====================================================================
+         MODAL INWESTORA
+         ==================================================================== -->
+  <div
+    id="modal-investor"
+    class="fixed inset-0 z-[60] hidden"
+    aria-hidden="true"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-investor-title"
+  >
+    <div class="fixed inset-0 bg-ink/80 backdrop-blur-sm" aria-hidden="true"></div>
+    <div class="fixed inset-0 flex items-center justify-center p-4 md:p-8 overflow-y-auto">
+      <div class="max-w-md w-full rounded-[2rem] bg-base shadow-2xl border border-beige relative focus-ring" style="outline: none;">
+        <button
+          id="btn-close-investor"
+          class="absolute top-4 right-4 w-10 h-10 rounded-full bg-beige flex items-center justify-center text-ink focus-ring hover:bg-gold transition-colors"
+          aria-label="Zamknij modal"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+
+        <div class="p-8 md:p-10">
+          <div class="text-center mb-8">
+            <div class="w-12 h-12 rounded-full bg-gold/15 flex items-center justify-center mx-auto mb-4 text-gold font-serif text-2xl font-bold">📊</div>
+            <h2 id="modal-investor-title" class="font-serif text-2xl md:text-3xl font-bold text-ink mb-3">Pobierz dokumenty inwestycyjne</h2>
+            <p class="text-sage/80">Wypełnij formularz, a my prześlemy Ci Biznesplan oraz Memorandum Inwestycyjne osiedla „Złota Szałwia”.</p>
+          </div>
+
+          <form id="investor-form" class="space-y-5" novalidate aria-label="Formularz pobrania dokumentów inwestorskich">
+            <div class="form-field">
+              <label for="inv-imie" class="block text-base font-medium text-ink mb-2">Imię i nazwisko <span class="text-gold" aria-hidden="true">*</span></label>
+              <input
+                type="text"
+                id="inv-imie"
+                name="inv-imie"
+                required
+                placeholder="Jan Kowalski"
+                class="focus-ring w-full rounded-2xl border border-beige bg-base px-5 py-4 text-base text-ink transition-colors focus:border-gold focus:ring-2 focus:ring-gold/20"
+              />
+            </div>
+            <div class="form-field">
+              <label for="inv-email" class="block text-base font-medium text-ink mb-2">E-mail <span class="text-gold" aria-hidden="true">*</span></label>
+              <input
+                type="email"
+                id="inv-email"
+                name="inv-email"
+                required
+                placeholder="jan@example.pl"
+                class="focus-ring w-full rounded-2xl border border-beige bg-base px-5 py-4 text-base text-ink transition-colors focus:border-gold focus:ring-2 focus:ring-gold/20"
+              />
+            </div>
+            <div class="form-field">
+              <label for="inv-firma" class="block text-base font-medium text-ink mb-2">Firma / organizacja (opcjonalnie)</label>
+              <input
+                type="text"
+                id="inv-firma"
+                name="inv-firma"
+                placeholder="Nazwa funduszu / spółki"
+                class="focus-ring w-full rounded-2xl border border-beige bg-base px-5 py-4 text-base text-ink transition-colors focus:border-gold focus:ring-2 focus:ring-gold/20"
+              />
+            </div>
+            <button type="submit" class="btn-primary w-full py-5 text-lg">Pobierz dokumenty</button>
+          </form>
+
+          <div id="investor-success" class="hidden mt-6 p-6 rounded-3xl bg-gold/10 border border-gold/20 text-center">
+            <div class="w-10 h-10 rounded-full bg-gold text-ink flex items-center justify-center mx-auto mb-3 text-xl font-bold">✓</div>
+            <h3 class="font-serif text-xl font-bold text-ink mb-2">Dokumenty wysłane</h3>
+            <p class="text-sage/80 text-sm">Biznesplan i Memorandum Inwestycyjne zostały przesłane na podany adres e-mail.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ----------------------------------------------------------------
+       Stan i pomocnicze
+       ---------------------------------------------------------------- */
+    const html = document.documentElement;
+
+    /* ----------------------------------------------------------------
+       Pasek dostępności: rozmiar czcionki + kontrast
+       ---------------------------------------------------------------- */
+    const fontBtns = {
+      normal: document.getElementById('btn-font-normal'),
+      large: document.getElementById('btn-font-large'),
+      larger: document.getElementById('btn-font-larger'),
+    };
+    const contrastBtn = document.getElementById('btn-contrast');
+
+    function applyFontSize(size) {
+      html.classList.remove('font-scale-normal', 'font-scale-large', 'font-scale-larger');
+      if (size !== 'normal') {
+        html.classList.add(`font-scale-${size}`);
+      }
+      Object.entries(fontBtns).forEach(([key, btn]) => {
+        btn.setAttribute('aria-pressed', key === size ? 'true' : 'false');
+      });
+      localStorage.setItem('zs-font-size', size);
+    }
+
+    function toggleContrast() {
+      const isHigh = html.classList.toggle('high-contrast');
+      contrastBtn.setAttribute('aria-pressed', isHigh ? 'true' : 'false');
+      localStorage.setItem('zs-high-contrast', isHigh ? '1' : '0');
+    }
+
+    // Przywróć zapisane ustawienia
+    const savedFont = localStorage.getItem('zs-font-size') || 'normal';
+    if (savedFont && fontBtns[savedFont]) {
+      applyFontSize(savedFont);
+    } else {
+      applyFontSize('normal');
+    }
+    if (localStorage.getItem('zs-high-contrast') === '1') {
+      html.classList.add('high-contrast');
+      contrastBtn.setAttribute('aria-pressed', 'true');
+    }
+
+    Object.entries(fontBtns).forEach(([size, btn]) => {
+      btn.addEventListener('click', () => applyFontSize(size));
+    });
+    contrastBtn.addEventListener('click', toggleContrast);
+
+    /* ----------------------------------------------------------------
+       Mobilne menu
+       ---------------------------------------------------------------- */
+    const btnMobile = document.getElementById('btn-mobile-menu');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    btnMobile.addEventListener('click', () => {
+      const expanded = btnMobile.getAttribute('aria-expanded') === 'true';
+      btnMobile.setAttribute('aria-expanded', !expanded);
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Zamknij mobilne menu po kliknięciu linku
+    document.querySelectorAll('#mobile-menu a').forEach((link) => {
+      link.addEventListener('click', () => {
+        btnMobile.setAttribute('aria-expanded', 'false');
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    /* ----------------------------------------------------------------
+       Zakładki udogodnień (tabbed interface, ARIA)
+       ---------------------------------------------------------------- */
+    const tabBtns = document.querySelectorAll('[role="tab"]');
+    const panels = {
+      wszystkie: document.getElementById('panel-wszystkie'),
+      bistro: document.getElementById('panel-bistro'),
+      wellness: document.getElementById('panel-wellness'),
+      ogrody: document.getElementById('panel-ogrody'),
+      goscinnie: document.getElementById('panel-goscinnie'),
+      zwierzeta: document.getElementById('panel-zwierzeta'),
+    };
+
+    function showTab(target) {
+      tabBtns.forEach((btn) => {
+        const isActive = btn.id === `tab-${target}`;
+        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        btn.classList.toggle('active', isActive);
+        btn.classList.toggle('border-gold', isActive);
+        btn.classList.toggle('bg-beige', isActive);
+        btn.classList.toggle('text-sage/60', !isActive);
+        btn.classList.toggle('text-sage', isActive);
+      });
+      Object.entries(panels).forEach(([key, panel]) => {
+        if (key === target) {
+          panel.classList.remove('hidden');
+        } else {
+          panel.classList.add('hidden');
+        }
+      });
+    }
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const name = btn.id.replace('tab-', '');
+        showTab(name);
+      });
+    });
+
+    /* ----------------------------------------------------------------
+       FAQ – akordeon
+       ---------------------------------------------------------------- */
+    document.querySelectorAll('.faq-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const isOpen = btn.getAttribute('aria-expanded') === 'true';
+        const contentId = btn.getAttribute('aria-controls');
+        const content = document.getElementById(contentId);
+        const icon = btn.querySelector('.faq-icon');
+
+        btn.setAttribute('aria-expanded', !isOpen);
+        btn.parentElement.setAttribute('data-open', !isOpen);
+
+        if (!isOpen) {
+          content.classList.remove('hidden');
+          icon.style.transform = 'rotate(180deg)';
+        } else {
+          content.classList.add('hidden');
+          icon.style.transform = 'rotate(0deg)';
+        }
+      });
+    });
+
+    /* ----------------------------------------------------------------
+       Konfigurator – kalkulator miesięcznej opłaty
+       ---------------------------------------------------------------- */
+    const MODELS = {
+      ownership: {
+        label: 'Zakup na własność + abonament',
+        base: 0, // abonament doliczany w pakiecie
+        prices: { basic: 950, comfort: 1850, medical: 2750 },
+      },
+      rental: {
+        label: 'Najem All-Inclusive',
+        prices: { basic: 3400, comfort: 4600, medical: 5900 },
+      },
+      exchange: {
+        label: 'Program „Zamiana mieszkania”',
+        prices: { basic: 2900, comfort: 4100, medical: 5400 },
+      },
+    };
+
+    const PACKAGES = {
+      basic: {
+        label: 'Podstawowy',
+        items: [
+          'Opieka i Concierge 24/7',
+          'System SOS w każdym pomieszczeniu',
+          'Codzienny sprawdzian dobrostanu',
+          'Bezpieczny dostęp do osiedla i monitoring',
+        ],
+      },
+      comfort: {
+        label: 'Komfort z wyżywieniem',
+        items: [
+          'Wszystko z pakietu Podstawowego',
+          'Trzy posiłki dziennie w Bistro & Catering',
+          'Menu dietetyczne konsultowane z dietetykiem',
+          'Serwis pokojowy na życzenie',
+        ],
+      },
+      medical: {
+        label: 'Medyczny Plus',
+        items: [
+          'Wszystko z pakietu Komfort',
+          'Opieka pielęgniarska na miejscu 24/7',
+          'Rehabilitacja i fizjoterapia',
+          'Cotygodniowa wizyta lekarza',
+          'Koordynacja z apteką i szpitalami',
+        ],
+      },
+    };
+
+    let currentModel = 'rental';
+    let currentPackage = 'basic';
+
+    const modelBtns = document.querySelectorAll('.model-btn');
+    const packageBtns = document.querySelectorAll('.package-btn');
+
+    const priceEls = {
+      ownership: document.getElementById('price-ownership'),
+      rental: document.getElementById('price-rental'),
+      exchange: document.getElementById('price-exchange'),
+    };
+
+    const resultPrice = document.getElementById('result-price');
+    const resultNote = document.getElementById('result-note');
+    const resultList = document.getElementById('result-list');
+
+    function formatPrice(n) {
+      return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    }
+
+    function updateModelPrices() {
+      Object.entries(MODELS).forEach(([key, m]) => {
+        const el = priceEls[key];
+        if (!el) return;
+        const min = Math.min(...Object.values(m.prices));
+        el.textContent = formatPrice(min);
+      });
+    }
+
+    function setModel(model) {
+      currentModel = model;
+      modelBtns.forEach((btn) => {
+        const active = btn.dataset.model === model;
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        btn.classList.toggle('bg-beige/60', active);
+        btn.classList.toggle('border-transparent', !active);
+        btn.classList.toggle('border-gold', active);
+        btn.classList.toggle('bg-gold/10', active);
+      });
+      renderResult();
+    }
+
+    function setPackage(pkg) {
+      currentPackage = pkg;
+      packageBtns.forEach((btn) => {
+        const active = btn.dataset.package === pkg;
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        btn.classList.toggle('border-gold', active);
+        btn.classList.toggle('bg-gold/10', active);
+        btn.classList.toggle('border-sage/30', !active);
+        btn.classList.toggle('bg-base', !active);
+      });
+      renderResult();
+    }
+
+    function renderResult() {
+      const model = MODELS[currentModel];
+      const pkg = PACKAGES[currentPackage];
+
+      let price;
+      if (currentModel === 'ownership') {
+        price = model.prices[currentPackage];
+      } else {
+        price = model.prices[currentPackage];
+      }
+
+      resultPrice.textContent = formatPrice(price);
+
+      const modelLabel = model.label;
+      const pkgLabel = pkg.label;
+      resultNote.innerHTML = `Model: <strong>${modelLabel}</strong> • Pakiet: <strong>${pkgLabel}</strong>`;
+
+      resultList.innerHTML = pkg.items.map((item) => `<li>· ${item}</li>`).join('');
+    }
+
+    modelBtns.forEach((btn) => {
+      btn.addEventListener('click', () => setModel(btn.dataset.model));
+    });
+    packageBtns.forEach((btn) => {
+      btn.addEventListener('click', () => setPackage(btn.dataset.package));
+    });
+
+    // Inicjalizacja
+    updateModelPrices();
+    renderResult();
+
+    /* ----------------------------------------------------------------
+       Formularz kontaktowy – walidacja + symulacja wysłania
+       ---------------------------------------------------------------- */
+    const contactForm = document.getElementById('contact-form');
+    const contactSuccess = document.getElementById('contact-success');
+    const btnResetForm = document.getElementById('btn-reset-form');
+
+    function showFieldError(inputId, show) {
+      const input = document.getElementById(inputId);
+      const error = input.parentElement.querySelector(`[class$="-error"]`);
+      if (!error) return;
+      if (show) {
+        error.classList.remove('hidden');
+        input.classList.add('border-red-600');
+        input.setAttribute('aria-invalid', 'true');
+      } else {
+        error.classList.add('hidden');
+        input.classList.remove('border-red-600');
+        input.setAttribute('aria-invalid', 'false');
+      }
+    }
+
+    function isValidEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      let valid = true;
+
+      const imie = document.getElementById('imie').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const temat = document.getElementById('temat').value;
+
+      if (!imie) {
+        showFieldError('imie', true);
+        valid = false;
+      } else {
+        showFieldError('imie', false);
+      }
+
+      if (!isValidEmail(email)) {
+        showFieldError('email', true);
+        valid = false;
+      } else {
+        showFieldError('email', false);
+      }
+
+      if (!temat) {
+        showFieldError('temat', true);
+        valid = false;
+      } else {
+        showFieldError('temat', false);
+      }
+
+      if (!valid) return;
+
+      // Symulacja wysłania (brak backendu – samowystarczalny plik)
+      contactForm.classList.add('hidden');
+      contactSuccess.classList.remove('hidden');
+      contactSuccess.focus();
+
+      // Analytics placeholder (tylko lokalny komentarz – brak wysyłki danych na zewnątrz)
+      console.log('[Złota Szałwia] Formularz kontaktowy wysłany lokalnie:', {
+        imie,
+        email,
+        telefon: document.getElementById('telefon').value.trim(),
+        temat,
+        wiadomosc: document.getElementById('wiadomosc').value.trim(),
+      });
+    });
+
+    btnResetForm.addEventListener('click', () => {
+      contactForm.reset();
+      contactForm.classList.remove('hidden');
+      contactSuccess.classList.add('hidden');
+      document.querySelectorAll('.form-field input, .form-field select, .form-field textarea').forEach((el) => {
+        el.classList.remove('border-red-600');
+        el.setAttribute('aria-invalid', 'false');
+      });
+      document.querySelectorAll('[class$="-error"]').forEach((el) => el.classList.add('hidden'));
+    });
+
+    /* ----------------------------------------------------------------
+       Modal inwestora – otwarcie / zamknięcie
+       ---------------------------------------------------------------- */
+    const modalInvestor = document.getElementById('modal-investor');
+    const btnInvestorModal = document.getElementById('btn-investor-modal');
+    const btnCloseInvestor = document.getElementById('btn-close-investor');
+    const investorForm = document.getElementById('investor-form');
+    const investorSuccess = document.getElementById('investor-success');
+
+    function openInvestorModal() {
+      modalInvestor.classList.remove('hidden');
+      modalInvestor.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      btnCloseInvestor.focus();
+    }
+
+    function closeInvestorModal() {
+      modalInvestor.classList.add('hidden');
+      modalInvestor.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    btnInvestorModal.addEventListener('click', openInvestorModal);
+    btnCloseInvestor.addEventListener('click', closeInvestorModal);
+
+    modalInvestor.addEventListener('click', (e) => {
+      if (e.target === modalInvestor || e.target.parentElement === modalInvestor) {
+        closeInvestorModal();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modalInvestor.getAttribute('aria-hidden') === 'false') {
+        closeInvestorModal();
+      }
+    });
+
+    investorForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const imie = document.getElementById('inv-imie').value.trim();
+      const email = document.getElementById('inv-email').value.trim();
+
+      if (!imie || !isValidEmail(email)) return;
+
+      investorForm.classList.add('hidden');
+      investorSuccess.classList.remove('hidden');
+
+      console.log('[Złota Szałwia] Formularz inwestorski wysłany lokalnie:', {
+        imie,
+        email,
+        firma: document.getElementById('inv-firma').value.trim(),
+      });
+    });
+
+    /* ----------------------------------------------------------------
+       Płynne przewijanie dla linków kotwicznych
+       ---------------------------------------------------------------- */
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener('click', function (e) {
+        const targetId = this.getAttribute('href').slice(1);
+        const target = document.getElementById(targetId);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          // Przesuń nieco wyżej, by nie zasłaniał sticky header
+          window.scrollBy(0, -96);
+        }
+      });
+    });
+
+    /* ----------------------------------------------------------------
+       Aktywne linki nawigacji na podstawie pozycji scrollu (opcjonalnie)
+       ---------------------------------------------------------------- */
+    const sections = ['filozofia', 'udogodnienia', 'konfigurator', 'rodzina', 'inwestor', 'faq', 'kontakt'];
+    const navLinks = document.querySelectorAll('header nav a[href^="#"], #mobile-menu a[href^="#"]');
+
+    function updateActiveNav() {
+      let current = null;
+      sections.forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= 150 && rect.bottom > 150) {
+          current = id;
+        }
+      });
+      navLinks.forEach((link) => {
+        const href = link.getAttribute('href').slice(1);
+        link.classList.toggle('text-gold', href === current);
+        link.classList.toggle('bg-beige/40', href === current);
+      });
+    }
+
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          updateActiveNav();
+          ticking = false;
+        });
+        ticking = true;
+      }
+    });
+  
+    /* ----------------------------------------------------------------
+       Fallback obrazków – prosty SVG placeholder gdy obrazek się nie ładuje
+       ---------------------------------------------------------------- */
+    const FALLBACK_SVG = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"><rect fill="%23EFEAE2" width="100%25" height="100%25"/><text x="50%25" y="50%25" dy="0.35em" font-size="24" fill="%232C4A3E" text-anchor="middle" font-family="serif">Złota Szałwia – obrazek nie dostępny</text></svg>`;
+
+    document.querySelectorAll('img').forEach(function(img) {
+      img.addEventListener('error', function() {
+        this.src = FALLBACK_SVG;
+        this.alt = this.alt || 'Obrazek osiedla Złota Szałwia';
+      });
+    });
+
+  </script>
+</body>
+
+</html>

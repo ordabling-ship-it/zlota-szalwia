@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: zlota-szalwia
+    env: static
+    buildCommand: "echo 'Static site – no build step needed'"
+    publishPath: .
+    routes:
+      - type: rewrite
+        source: "/<*>"
+        destination: "/index.html"
+    headers:
+      - source: "/"
+        cache_control: "public, max-age=3600"
